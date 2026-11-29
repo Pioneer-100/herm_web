@@ -1387,8 +1387,8 @@ export default function App() {
           </div>
 
           {/* 4 Ways to Work With Us (Page 7) */}
-          <div className="mt-16 p-8 rounded-3xl bg-emerald-800 border border-emerald-700 shadow-xl">
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-white">Ways to Work With Hermit</h3>
+          <div className="mt-16 p-8 rounded-3xl bg-[#f7f3eb] border border-amber-900/15 shadow-xl">
+            <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Ways to Work With Hermit</h3>
             <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
               <div className="bg-white p-5 rounded-2xl shadow-md border border-slate-100 hover:shadow-lg transition-all">
                 <span className="font-bold text-slate-900 font-extrabold block mb-1">1. Pre-Feasibility Study</span>
