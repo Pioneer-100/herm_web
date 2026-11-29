@@ -689,16 +689,17 @@ export default function App() {
 
       {/* The Quad Nexus Section (Pages 2, 4, 5) */}
       <section id="nexus" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-[#fdfbf7]/90 backdrop-blur-md border border-amber-900/10 shadow-lg">
           <span className={`text-xs font-bold uppercase tracking-wider ${currentTheme.accentText}`}>
             Framework For Impact
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900">
             The Quad Nexus Framework
           </h2>
-          <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          <p className="mt-4 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
             Hermit’s specialized advisory addresses the interconnected challenges of Energy, Water, Food, and Waste to Energy through comprehensive lifecycle delivery.
           </p>
+        </div>
 
           {/* Interactive Quad Nexus Navigation Pills */}
           <div className={`mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl ${currentTheme.cardInner} transition-all`}>
