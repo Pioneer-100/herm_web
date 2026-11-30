@@ -503,7 +503,7 @@ export default function App() {
             </a>
             <a
               href="#portfolio"
-              className={`w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm font-bold ${currentTheme.secondaryBtn} rounded-xl transition-all active:scale-[0.98]`}
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm font-bold border-2 border-white text-white hover:bg-white hover:text-slate-900 rounded-xl transition-all active:scale-[0.98]"
             >
               View 1,000+ MW Portfolio
             </a>
