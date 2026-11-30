@@ -747,7 +747,6 @@ export default function App() {
               <Flame className="w-4 h-4" /> Waste to Energy
             </button>
           </div>
-        </div>
 
         {/* Selected Nexus Pillar Deep Dive */}
         <div className={`mt-12 rounded-3xl p-8 sm:p-12 shadow-xl ${currentTheme.cardBg} transition-all`}>
