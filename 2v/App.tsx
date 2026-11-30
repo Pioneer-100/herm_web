@@ -473,7 +473,7 @@ export default function App() {
             >
               {' '}
               <span className="text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] font-extrabold">
-                Advancing Sustainable Energy Solutions Globally!
+                ADVANCING SUSTAINABLE ENERGY SOLUTIONS GLOBALLY!
               </span>
             </motion.h1>
           </div>
