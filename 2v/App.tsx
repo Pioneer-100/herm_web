@@ -202,7 +202,14 @@ export default function App() {
   };
 
   const projectPortfolio = [
-    
+    {
+      name: "Kariba Floating Solar Plant",
+      type: "Hydro-Solar Hybrid",
+      size: "250 – 1,000 MW",
+      location: "Lake Kariba, Zimbabwe",
+      category: "hybrid",
+      description: "Groundbreaking utility-scale floating solar integration on Lake Kariba, hybridising with the existing hydroelectric complex for grid balancing."
+    },
     {
       name: "Osborne Dam Floating Solar",
       type: "Floating Solar PV",
@@ -219,7 +226,6 @@ export default function App() {
       category: "solar",
       description: "Full feasibility, modelling, and grid integration for commercial solar farm feeding provincial industrial demand."
     },
-    
     {
       name: "Midlands Solar PV",
       type: "Grid-Connected Solar",
@@ -259,14 +265,6 @@ export default function App() {
       location: "Eastern Highlands, Zimbabwe",
       category: "hydro",
       description: "Run-of-river hydro development and integration study for community electrification and decentralized resilience."
-    },
-    {
-      name: "Kariba Floating Solar Plant",
-      type: "Hydro-Solar Hybrid",
-      size: "250 – 1,000 MW",
-      location: "Lake Kariba, Zimbabwe",
-      category: "hybrid",
-      description: "Groundbreaking utility-scale floating solar integration on Lake Kariba, hybridising with the existing hydroelectric complex for grid balancing."
     }
   ];
 
