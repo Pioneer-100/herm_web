@@ -1319,6 +1319,38 @@ export default function App() {
               </div>
             </div>
           </div>
+
+          {/* "Before You Get in Touch" Feasibility Checklist */}
+          <div className="mt-8 p-8 rounded-3xl bg-[#f7f3eb] border border-amber-900/15 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h3 className="text-lg sm:text-xl font-bold font-display text-slate-900">
+                Before You Get In Touch (Feasibility Checklist)
+              </h3>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Project Inception Readiness
+              </span>
+            </div>
+            <div className="mt-5 grid md:grid-cols-3 gap-4">
+              <div className="bg-white p-5 rounded-2xl shadow-md border border-emerald-200/80 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <p className="text-sm font-semibold text-slate-800 leading-relaxed">
+                  Site location, existing infrastructure, and grid connection details
+                </p>
+              </div>
+              <div className="bg-white p-5 rounded-2xl shadow-md border border-emerald-200/80 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <p className="text-sm font-semibold text-slate-800 leading-relaxed">
+                  Target off-takers or intended use of generated power
+                </p>
+              </div>
+              <div className="bg-white p-5 rounded-2xl shadow-md border border-emerald-200/80 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <p className="text-sm font-semibold text-slate-800 leading-relaxed">
+                  Any prior studies, resource data, or drawings already available
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1523,18 +1555,6 @@ export default function App() {
                   <p className="text-xs text-slate-600">hermitinfopack@gmail.com</p>
                 </div>
               </div>
-            </div>
-
-            {/* "Before You Get in Touch" Callout (Page 10) */}
-            <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
-                Before You Get In Touch (Feasibility Checklist)
-              </p>
-              <ul className="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
-                <li>Site location, existing infrastructure, and grid connection details</li>
-                <li>Target off-takers or intended use of generated power</li>
-                <li>Any prior studies, resource data, or drawings already available</li>
-              </ul>
             </div>
           </div>
 
