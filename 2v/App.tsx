@@ -1324,7 +1324,7 @@ export default function App() {
           <div className="mt-8 p-8 rounded-3xl bg-[#f7f3eb] border border-amber-900/15 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <h3 className="text-lg sm:text-xl font-bold font-display text-slate-900">
-                Before You Get In Touch (Feasibility Checklist)
+                FEASIBILITY CHECKLIST
               </h3>
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 Project Inception Readiness
