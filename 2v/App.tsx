@@ -864,29 +864,26 @@ export default function App() {
               </div>
             </div>
 
-            {/* 8-Month Inception-to-Tender Workflow */}
+            {/* Inception-to-Tender Workflow */}
             <div className="lg:col-span-5 space-y-4">
-              <h3 className="font-bold text-xl font-display text-slate-900">8-Month Inception to EPC Tender</h3>
+              <h3 className="font-bold text-xl font-display text-slate-900">Inception to EPC Tender</h3>
               <p className="text-xs text-slate-600 font-medium leading-relaxed">
                 Hermit structures five rigorous work packages ensuring seamless technical de-risking and bankable tender readiness.
               </p>
 
               <div className="space-y-3 pt-2">
                 {[
-                  { phase: "Inception & Scope", duration: "1 Month", detail: "Baseline review & stakeholder agreement" },
-                  { phase: "Feasibility Study", duration: "3 Months", detail: "Hydraulic modeling & solar yield" },
-                  { phase: "Detailed Preliminary Design", duration: "3 Months", detail: "Grid impact & hybrid plant architecture" },
-                  { phase: "Environmental & Social Screening", duration: "4 Months", detail: "ESIA scope, water body co-benefit analysis" },
-                  { phase: "EPC Tender Documentation", duration: "3 Months", detail: "Class 5 cost accuracy & procurement package" }
+                  { phase: "Inception & Scope", detail: "Baseline review & stakeholder agreement" },
+                  { phase: "Feasibility Study", detail: "Hydraulic modeling & solar yield" },
+                  { phase: "Detailed Preliminary Design", detail: "Grid impact & hybrid plant architecture" },
+                  { phase: "Environmental & Social Screening", detail: "ESIA scope, water body co-benefit analysis" },
+                  { phase: "EPC Tender Documentation", detail: "Class 5 cost accuracy & procurement package" }
                 ].map((item, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-white/85 backdrop-blur-sm border border-emerald-500/20 flex items-center justify-between shadow-sm">
                     <div>
                       <p className="text-xs font-bold text-slate-900">{item.phase}</p>
                       <p className="text-[10px] text-slate-700 font-semibold">{item.detail}</p>
                     </div>
-                    <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30">
-                      {item.duration}
-                    </span>
                   </div>
                 ))}
               </div>
