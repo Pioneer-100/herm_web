@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import heroBackgroundImg from './hero-bg.jpg';
 import heroPosterImg from './load-hero.jpg';
@@ -17,19 +17,55 @@ import logoSadelec from './logo-sadelec.png';
 import logoRen21 from './logo-ren21.png';
 import logoAu from './logo-au.png';
 import { MetricCounter } from './MetricCounter';
+import { newsItems, type NewsCategory } from './newsData';
+import { NewsPage } from './NewsPage';
 import { 
   Shield, Zap, Globe, TrendingUp, Award, ArrowRight, 
   CheckCircle2, Droplets, Leaf, BarChart3, Mail, Phone, MapPin, 
   ChevronRight, ChevronLeft, Menu, X, Building2, Users, FileText, Flame, 
   Cpu, Compass, ArrowUpRight, Check, HelpCircle, Layers, Clock,
-  Sun, Sparkles, Waves, ArrowDownRight, SlidersHorizontal, Eye
+  Sun, Sparkles, Waves, ArrowDownRight, SlidersHorizontal, Eye,
+  Newspaper, Calendar
 } from 'lucide-react';
+
+const DEFAULT_PAGE_TITLE = 'Hermit | Clean Energy, Climate Resilience & Infrastructure Solutions';
+
+function parseNewsRoute(): { isNewsPage: boolean; articleId: string | null } {
+  if (typeof window === 'undefined') {
+    return { isNewsPage: false, articleId: null };
+  }
+  const hash = window.location.hash || '';
+  if (hash === '#/news' || hash === '#/news/') {
+    return { isNewsPage: true, articleId: null };
+  }
+  if (hash.startsWith('#/news/')) {
+    const id = decodeURIComponent(hash.slice('#/news/'.length)).trim();
+    return { isNewsPage: true, articleId: id || null };
+  }
+  const pathname = window.location.pathname || '';
+  if (pathname === '/news' || pathname === '/news/') {
+    return { isNewsPage: true, articleId: null };
+  }
+  if (pathname.startsWith('/news/')) {
+    const id = decodeURIComponent(pathname.slice('/news/'.length)).replace(/\/$/, '').trim();
+    return { isNewsPage: true, articleId: id || null };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const queryNews = params.get('news');
+  if (queryNews !== null) {
+    return { isNewsPage: true, articleId: queryNews.trim() || null };
+  }
+  return { isNewsPage: false, articleId: null };
+}
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNexusTab, setActiveNexusTab] = useState<'energy' | 'water' | 'food' | 'waste'>('energy');
   const [projectFilter, setProjectFilter] = useState<string>('all');
   const [isProjectsDrawerOpen, setIsProjectsDrawerOpen] = useState(false);
+  const [newsFilter, setNewsFilter] = useState<'all' | NewsCategory>('all');
+  const [newsRoute, setNewsRoute] = useState<{ isNewsPage: boolean; articleId: string | null }>(() => parseNewsRoute());
+  const pendingScrollSectionRef = useRef<string | null>(null);
   const [stackIndex, setStackIndex] = useState(0);
   const [isStackPaused, setIsStackPaused] = useState(false);
   
@@ -132,6 +168,94 @@ export default function App() {
     return () => { window.removeEventListener('resize', checkMobile); window.removeEventListener('scroll', handleScroll); };
   }, []);
 
+  useEffect(() => {
+    const syncRouteFromUrl = () => {
+      setNewsRoute(parseNewsRoute());
+    };
+    window.addEventListener('hashchange', syncRouteFromUrl);
+    window.addEventListener('popstate', syncRouteFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncRouteFromUrl);
+      window.removeEventListener('popstate', syncRouteFromUrl);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (newsRoute.isNewsPage) {
+      const article = newsRoute.articleId
+        ? newsItems.find((item) => item.id === newsRoute.articleId)
+        : null;
+      document.title = article
+        ? `${article.title} | Hermit News`
+        : 'Updates & Energy News | Hermit Sustainability Advisory';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    document.title = DEFAULT_PAGE_TITLE;
+    const targetSection = pendingScrollSectionRef.current;
+    if (targetSection) {
+      pendingScrollSectionRef.current = null;
+      requestAnimationFrame(() => {
+        if (targetSection === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const el = document.getElementById(targetSection);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+  }, [newsRoute]);
+
+  const openNewsPage = (articleId: string | null = null) => {
+    setMobileMenuOpen(false);
+    const targetHash = articleId ? `#/news/${encodeURIComponent(articleId)}` : '#/news';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+    }
+    setNewsRoute({ isNewsPage: true, articleId });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const navigateToHomeSection = (sectionId?: string) => {
+    setMobileMenuOpen(false);
+    const nextUrl = sectionId
+      ? `${window.location.pathname}${window.location.search}#${sectionId}`
+      : `${window.location.pathname}${window.location.search}`;
+
+    if (newsRoute.isNewsPage) {
+      pendingScrollSectionRef.current = sectionId || 'top';
+      window.history.pushState(null, '', nextUrl);
+      setNewsRoute({ isNewsPage: false, articleId: null });
+      return;
+    }
+
+    if (sectionId) {
+      window.history.pushState(null, '', nextUrl);
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.history.pushState(null, '', nextUrl);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleDiscussNewsTopic = (topicTitle: string) => {
+    setInquiryScope(`Advisory inquiry regarding briefing: "${topicTitle}".`);
+    navigateToHomeSection('contact');
+  };
+
+  const filteredNews = newsFilter === 'all'
+    ? newsItems
+    : newsItems.filter((item) => item.category === newsFilter);
+
+  const newsCategories: Array<{ id: 'all' | NewsCategory; label: string; count: number }> = [
+    { id: 'all', label: 'All Briefings', count: newsItems.length },
+    { id: 'Hermit Updates', label: 'Hermit Updates', count: newsItems.filter((i) => i.category === 'Hermit Updates').length },
+    { id: 'Energy News', label: 'Energy News', count: newsItems.filter((i) => i.category === 'Energy News').length },
+    { id: 'Policy & SADC', label: 'Policy & SADC', count: newsItems.filter((i) => i.category === 'Policy & SADC').length }
+  ];
+
   const prefillWithCalculator = () => {
     const text = `Preliminary assessment request for a Hydro-Solar Hybrid system: ${solarCapacityMW} MWp Floating Solar array combined with a ${hydroCapacityMW} MW Hydroelectric scheme (Estimated joint yield: ${(totalHybridMWh / 1000).toFixed(1)} GWh/yr, ~${blendedCapacityFactor}% blended capacity factor).`;
     setInquiryScope(text);
@@ -203,7 +327,7 @@ export default function App() {
 
   const projectPortfolio = [
     {
-      name: "Kariba Floating Solar Plant",
+      name: "Green Hybrid Floating Solar Plant",
       type: "Hydro-Solar Hybrid",
       size: "250 – 1,000 MW",
       location: "Lake Kariba, Zimbabwe",
@@ -324,6 +448,20 @@ export default function App() {
     { name: "NRZ Pension Fund (NRZ-CPF)", role: "Commercial Rooftop Solar Assessment", location: "Multi-site" }
   ];
 
+  // Optical scale tweaks compensate for logos that ship with large internal white margins
+  const partnerLogos: Array<{ src: string; alt: string; label: string; sub: string; imgClass?: string }> = [
+    { src: logoUnido,   alt: "UNIDO",              label: "UNIDO",              sub: "Development Programs" },
+    { src: logoGiz,     alt: "GIZ",                label: "GIZ",                sub: "International Dev" },
+    { src: logoIdbz,    alt: "IDBZ",               label: "IDBZ",               sub: "Project Finance Partner" },
+    { src: logoSadelec, alt: "SADELEC",            label: "SADELEC",            sub: "SADC Energy Solutions" },
+    { src: logoRen21,   alt: "REN21",              label: "REN21",              sub: "SADC RE Status Reports" },
+    { src: logoAu,      alt: "African Union",      label: "African Union",      sub: "AU Commission Policy", imgClass: "scale-[1.15]" },
+    { src: logoGHP,     alt: "Green Hybrid Power", label: "Green Hybrid Power", sub: "",                     imgClass: "scale-[1.2]" },
+    { src: logoMoE,     alt: "Min of Energy",      label: "Ministry of Energy", sub: "",                     imgClass: "scale-[1.8]" },
+    { src: logoWB,      alt: "World Bank",         label: "World Bank",         sub: "",                     imgClass: "scale-[1.45]" },
+    { src: logoIDC,     alt: "IDC South Africa",   label: "IDC South Africa",   sub: "" },
+  ];
+
   return (
     <div className={`relative isolate min-h-screen ${currentTheme.bgRoot} text-slate-900 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-500`}>
       {/* Background Hermit Logo: Fullscreen, hands holding globe fully visible */}
@@ -363,11 +501,18 @@ export default function App() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
           
           {/* Logo */}
-          <a href="#" className="flex items-center space-x-3 group">
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToHomeSection();
+            }}
+            className="flex items-center space-x-3 group"
+          >
             <img
               src={logoImg}
               alt="Hermit Sustainability Advisory"
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20 transform group-hover:scale-105 transition-transform"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20 group-hover:scale-[1.02] transition-transform"
             />
             <div>
               <span className="text-2xl font-black tracking-tight font-display text-slate-900">
@@ -380,20 +525,43 @@ export default function App() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center space-x-7 xl:space-x-8 text-[15px] xl:text-base font-semibold text-slate-700">
-            <a href="#about" className="hover:text-emerald-600 transition-colors">About</a>
-            <a href="#nexus" className="hover:text-emerald-600 transition-colors">Quad Nexus</a>
-            <a href="#hybrid" className="hover:text-emerald-600 transition-colors">Hybrid Solutions</a>
-            <a href="#portfolio" className="hover:text-emerald-600 transition-colors">Track Record</a>
-            <a href="#process" className="hover:text-emerald-600 transition-colors">Engagement</a>
-            <a href="#partnerships" className="hover:text-emerald-600 transition-colors">Partners</a>
-            <a href="#faq" className="hover:text-emerald-600 transition-colors">FAQ</a>
+          <div className="hidden lg:flex items-center space-x-4 xl:space-x-6 text-sm xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap">
+            <a href="#" onClick={(e) => { e.preventDefault(); navigateToHomeSection(); }} className="hover:text-emerald-600 transition-colors">Home</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); navigateToHomeSection('about'); }} className="hover:text-emerald-600 transition-colors">About</a>
+            <a href="#nexus" onClick={(e) => { e.preventDefault(); navigateToHomeSection('nexus'); }} className="hover:text-emerald-600 transition-colors">Quad Nexus</a>
+            <a href="#hybrid" onClick={(e) => { e.preventDefault(); navigateToHomeSection('hybrid'); }} className="hover:text-emerald-600 transition-colors">Hybrid Solutions</a>
+            <a href="#portfolio" onClick={(e) => { e.preventDefault(); navigateToHomeSection('portfolio'); }} className="hover:text-emerald-600 transition-colors">Track Record</a>
+            <a href="#process" onClick={(e) => { e.preventDefault(); navigateToHomeSection('process'); }} className="hover:text-emerald-600 transition-colors">Engagement</a>
+            <a href="#partnerships" onClick={(e) => { e.preventDefault(); navigateToHomeSection('partnerships'); }} className="hover:text-emerald-600 transition-colors">Partners</a>
+            <a
+              href="#/news"
+              onClick={(e) => {
+                e.preventDefault();
+                if (newsRoute.isNewsPage) {
+                  openNewsPage(null);
+                } else {
+                  navigateToHomeSection('news');
+                }
+              }}
+              className={`transition-colors ${
+                newsRoute.isNewsPage
+                  ? 'text-emerald-700 font-bold underline decoration-emerald-500 decoration-2 underline-offset-8'
+                  : 'hover:text-emerald-600'
+              }`}
+            >
+              News
+            </a>
+            <a href="#faq" onClick={(e) => { e.preventDefault(); navigateToHomeSection('faq'); }} className="hover:text-emerald-600 transition-colors">FAQ</a>
           </div>
 
           {/* Right Action CTA */}
           <div className="hidden sm:flex items-center space-x-3">
             <a
               href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToHomeSection('contact');
+              }}
               className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 ${currentTheme.primaryBtn} rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
             >
               <span>Initiate Study</span>
@@ -415,21 +583,45 @@ export default function App() {
         {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-b border-emerald-200 bg-gradient-to-b from-emerald-100 via-emerald-50 to-lime-100 px-6 py-6 space-y-3 font-medium shadow-lg">
-            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">About Hermit</a>
-            <a href="#nexus" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">Quad Nexus Solutions</a>
-            <a href="#hybrid" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">Hydro-Solar Hybrid Case</a>
-            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">Project Portfolio</a>
-            <a href="#process" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">Engagement Process</a>
-            <a href="#partnerships" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 hover:text-emerald-600">Strategic Partnerships</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className={`block py-3 mt-4 text-center text-slate-950 ${currentTheme.primaryBtn} rounded-xl font-bold`}>
+            <a href="#" onClick={(e) => { e.preventDefault(); navigateToHomeSection(); }} className="block py-2 text-slate-700 hover:text-emerald-600">Home</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); navigateToHomeSection('about'); }} className="block py-2 text-slate-700 hover:text-emerald-600">About Hermit</a>
+            <a href="#nexus" onClick={(e) => { e.preventDefault(); navigateToHomeSection('nexus'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Quad Nexus Solutions</a>
+            <a href="#hybrid" onClick={(e) => { e.preventDefault(); navigateToHomeSection('hybrid'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Hydro-Solar Hybrid Case</a>
+            <a href="#portfolio" onClick={(e) => { e.preventDefault(); navigateToHomeSection('portfolio'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Project Portfolio</a>
+            <a href="#process" onClick={(e) => { e.preventDefault(); navigateToHomeSection('process'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Engagement Process</a>
+            <a href="#partnerships" onClick={(e) => { e.preventDefault(); navigateToHomeSection('partnerships'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Strategic Partnerships</a>
+            <a
+              href="#/news"
+              onClick={(e) => {
+                e.preventDefault();
+                if (newsRoute.isNewsPage) {
+                  openNewsPage(null);
+                } else {
+                  navigateToHomeSection('news');
+                }
+              }}
+              className={`block py-2 ${newsRoute.isNewsPage ? 'text-emerald-700 font-bold' : 'text-slate-700 hover:text-emerald-600'}`}
+            >
+              Updates &amp; Energy News
+            </a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); navigateToHomeSection('contact'); }} className={`block py-3 mt-4 text-center text-slate-950 ${currentTheme.primaryBtn} rounded-xl font-bold`}>
               Contact Harare Office
             </a>
           </div>
         )}
       </motion.nav>
 
+      {newsRoute.isNewsPage ? (
+        <NewsPage
+          selectedArticleId={newsRoute.articleId}
+          onSelectArticle={(articleId) => openNewsPage(articleId)}
+          onBackHome={(sectionId) => navigateToHomeSection(sectionId)}
+          onDiscussTopic={handleDiscussNewsTopic}
+        />
+      ) : (
+        <>
       {/* Hero Section with Custom Background Image / Video */}
-      <section className="relative min-h-[calc(100vh-7.5rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
+      <section id="home" className="scroll-mt-24 relative min-h-[calc(100vh-7.5rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
           {/* 1. Alternate Background (Wind Turbine / Solar) */}
           <div className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${isVideoLoaded ? "opacity-0" : "opacity-100"}`}>
@@ -1271,7 +1463,7 @@ export default function App() {
               Our Six-Stage Engagement Process
             </h2>
             <p className="mt-4 text-slate-600 text-base">
-              Every advisory engagement, whatever its scale, follows this structured methodology to ensure financier-grade deliverables.
+              Every advisory engagement, generally, follows this structured methodology to ensure financier-grade deliverables.
             </p>
           </div>
 
@@ -1395,7 +1587,7 @@ export default function App() {
               <span className="text-4xl font-black text-emerald-700 font-display">100%</span>
               <p className="text-xs font-bold text-slate-900 mt-1">Proven Regional Replicability</p>
               <p className="text-[11px] text-slate-600 mt-1">
-                From Lake Kariba to Bui Reservoir, delivering scalable African hydro-solar solutions.
+                From Bui Reservoir to Lake Kariba, delivering scalable African hydro-solar solutions.
               </p>
             </div>
           </div>
@@ -1414,40 +1606,20 @@ export default function App() {
           <div className="partners-viewport">
             {/* Track: duplicated set of items for seamless loop */}
             <div className="partners-track">
-              {[
-                { src: logoUnido,   alt: "UNIDO",             label: "UNIDO",              sub: "Development Programs" },
-                { src: logoGiz,     alt: "GIZ",               label: "GIZ",                sub: "International Dev" },
-                { src: logoIdbz,    alt: "IDBZ",              label: "IDBZ",               sub: "Project Finance Partner" },
-                { src: logoSadelec, alt: "SADELEC",           label: "SADELEC",            sub: "SADC Energy Solutions" },
-                { src: logoRen21,   alt: "REN21",             label: "REN21",              sub: "SADC RE Status Reports" },
-                { src: logoAu,      alt: "African Union",     label: "African Union",      sub: "AU Commission Policy" },
-                { src: logoGHP,     alt: "Green Hybrid Power",label: "Green Hybrid Power", sub: "" },
-                { src: logoMoE,     alt: "Min of Energy",     label: "Ministry of Energy", sub: "" },
-                { src: logoWB,      alt: "World Bank",        label: "World Bank",         sub: "" },
-                { src: logoIDC,     alt: "IDC South Africa",  label: "IDC South Africa",   sub: "" },
-                /* duplicate set for seamless loop */
-                { src: logoUnido,   alt: "UNIDO",             label: "UNIDO",              sub: "Development Programs" },
-                { src: logoGiz,     alt: "GIZ",               label: "GIZ",                sub: "International Dev" },
-                { src: logoIdbz,    alt: "IDBZ",              label: "IDBZ",               sub: "Project Finance Partner" },
-                { src: logoSadelec, alt: "SADELEC",           label: "SADELEC",            sub: "SADC Energy Solutions" },
-                { src: logoRen21,   alt: "REN21",             label: "REN21",              sub: "SADC RE Status Reports" },
-                { src: logoAu,      alt: "African Union",     label: "African Union",      sub: "AU Commission Policy" },
-                { src: logoGHP,     alt: "Green Hybrid Power",label: "Green Hybrid Power", sub: "" },
-                { src: logoMoE,     alt: "Min of Energy",     label: "Ministry of Energy", sub: "" },
-                { src: logoWB,      alt: "World Bank",        label: "World Bank",         sub: "" },
-                { src: logoIDC,     alt: "IDC South Africa",  label: "IDC South Africa",   sub: "" },
-              ].map((p, i) => (
+              {[...partnerLogos, ...partnerLogos].map((p, i) => (
                 <div
                   key={i}
-                  className="group flex-shrink-0 flex flex-col items-center justify-between mx-3 p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-sm hover:shadow-md transition-all"
-                  style={{ width: '160px' }}
+                  className="group flex-shrink-0 flex flex-col items-center justify-between mx-3 px-4 py-5 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-sm hover:shadow-md transition-all"
+                  style={{ width: '224px' }}
                 >
-                  <div className="w-full h-20 flex items-center justify-center p-1">
-                    <img
-                      src={p.src}
-                      alt={p.alt}
-                      className="max-h-16 max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
+                  <div className="w-full h-28 flex items-center justify-center overflow-hidden">
+                    <div className="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                      <img
+                        src={p.src}
+                        alt={p.alt}
+                        className={`max-h-24 max-w-full object-contain ${p.imgClass ?? ''}`}
+                      />
+                    </div>
                   </div>
                   <div className="text-center mt-2">
                     <p className="text-xs font-bold text-slate-900 leading-tight">{p.label}</p>
@@ -1460,13 +1632,122 @@ export default function App() {
         </div>
       </section>
 
+      {/* Updates & Energy News Section */}
+      <section id="news" className={`py-24 ${currentTheme.sectionAlt} transition-colors`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-[#fdfbf7]/95 backdrop-blur-md border border-amber-900/10 shadow-lg">
+            <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${currentTheme.accentText}`}>
+              <Newspaper className="w-3.5 h-3.5" /> Sector Briefings &amp; Announcements
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-slate-900">
+              Updates &amp; Energy News
+            </h2>
+            <p className="mt-4 text-slate-700 text-base font-medium">
+              Advisory milestones from Hermit alongside regional clean-energy developments, grid hybridisation insights, and SADC policy briefings.
+            </p>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+            {newsCategories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setNewsFilter(cat.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+                  newsFilter === cat.id ? currentTheme.pillActive : currentTheme.pillInactive
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                    newsFilter === cat.id ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {cat.count}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* News Cards Grid */}
+          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredNews.map((item) => {
+              const badgeStyles =
+                item.category === 'Hermit Updates'
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                  : item.category === 'Energy News'
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : 'bg-sky-100 text-sky-900 border-sky-300';
+
+              return (
+                <article
+                  key={item.id}
+                  onClick={() => openNewsPage(item.id)}
+                  className={`group cursor-pointer p-6 rounded-2xl ${currentTheme.cardBg} transition-all duration-300 flex flex-col justify-between hover:-translate-y-1`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs mb-3">
+                      <span className={`px-2.5 py-1 rounded-md font-semibold border ${badgeStyles}`}>
+                        {item.category}
+                      </span>
+                      <span className="text-slate-600 flex items-center gap-1 text-[11px] font-medium">
+                        <Calendar className="w-3.5 h-3.5 text-slate-500" /> {item.date}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-bold font-display text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                      {item.summary}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium border border-slate-200/80"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div className="text-[11px] text-slate-600 font-medium truncate">
+                      <span className="font-semibold text-slate-800">{item.source}</span> • {item.readTime}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 group-hover:text-emerald-800 shrink-0">
+                      Read Briefing <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => openNewsPage(null)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-emerald-300 hover:border-emerald-500 text-emerald-800 hover:bg-emerald-50 text-sm font-bold shadow-sm transition-all"
+            >
+              <Newspaper className="w-4 h-4" />
+              <span>Open Dedicated Newsroom Page</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Frequently Asked Questions (Page 9) */}
-      <section id="faq" className={`py-20 ${currentTheme.sectionAlt} transition-colors`}>
+      <section id="faq" className="py-20 transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className={`text-xs font-bold uppercase tracking-wider ${currentTheme.accentText}`}>
-              Answers & Due Diligence
-            </span>
+           
             <h2 className="mt-2 text-3xl font-extrabold font-display text-slate-900">
               Frequently Asked Questions
             </h2>
@@ -1507,7 +1788,8 @@ export default function App() {
       </section>
 
       {/* Contact & Inquiry Section (Page 10) */}
-      <section id="contact" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="contact" className={`py-24 ${currentTheme.sectionAlt} transition-colors`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12">
           
           <div className="lg:col-span-5 space-y-6">
@@ -1538,7 +1820,7 @@ export default function App() {
                 </div>
                 <div>
                   <p className="text-xs uppercase font-bold text-slate-600">Direct Telephone</p>
-                  <p className="text-sm font-semibold text-slate-900">+263 71 280 0220</p>
+                  <p className="text-sm font-semibold text-slate-900">+263786184696</p>
                 </div>
               </div>
 
@@ -1691,13 +1973,23 @@ export default function App() {
           </div>
 
         </div>
+        </div>
       </section>
+        </>
+      )}
 
       {/* Footer (Page 1 & 10) */}
       <footer className="bg-gradient-to-b from-emerald-100/95 via-emerald-100/80 to-lime-100/75 text-slate-700 py-14 border-t border-emerald-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-emerald-200/80">
-            <div className="flex items-center space-x-3">
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToHomeSection();
+              }}
+              className="flex items-center space-x-3"
+            >
               <img
                 src={logoImg}
                 alt="Hermit Sustainability Advisory"
@@ -1707,14 +1999,25 @@ export default function App() {
                 <span className="text-xl font-extrabold font-display text-slate-900 tracking-tight">HERMIT</span>
                 <span className="block text-[9px] uppercase tracking-widest text-emerald-700 font-bold">Sustainability Advisory</span>
               </div>
-            </div>
+            </a>
             <div className="flex flex-wrap gap-6 text-sm font-semibold text-slate-700">
-              <a href="#about" className="hover:text-emerald-800 transition-colors">About</a>
-              <a href="#nexus" className="hover:text-emerald-800 transition-colors">Quad Nexus</a>
-              <a href="#hybrid" className="hover:text-emerald-800 transition-colors">Hydro-Solar Hybrid</a>
-              <a href="#portfolio" className="hover:text-emerald-800 transition-colors">Portfolio</a>
-              <a href="#process" className="hover:text-emerald-800 transition-colors">Process</a>
-              <a href="#contact" className="hover:text-emerald-800 transition-colors">Contact</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); navigateToHomeSection(); }} className="hover:text-emerald-800 transition-colors">Home</a>
+              <a href="#about" onClick={(e) => { e.preventDefault(); navigateToHomeSection('about'); }} className="hover:text-emerald-800 transition-colors">About</a>
+              <a href="#nexus" onClick={(e) => { e.preventDefault(); navigateToHomeSection('nexus'); }} className="hover:text-emerald-800 transition-colors">Quad Nexus</a>
+              <a href="#hybrid" onClick={(e) => { e.preventDefault(); navigateToHomeSection('hybrid'); }} className="hover:text-emerald-800 transition-colors">Hydro-Solar Hybrid</a>
+              <a href="#portfolio" onClick={(e) => { e.preventDefault(); navigateToHomeSection('portfolio'); }} className="hover:text-emerald-800 transition-colors">Portfolio</a>
+              <a href="#process" onClick={(e) => { e.preventDefault(); navigateToHomeSection('process'); }} className="hover:text-emerald-800 transition-colors">Process</a>
+              <a
+                href="#/news"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openNewsPage(null);
+                }}
+                className="hover:text-emerald-800 transition-colors"
+              >
+                News
+              </a>
+              <a href="#contact" onClick={(e) => { e.preventDefault(); navigateToHomeSection('contact'); }} className="hover:text-emerald-800 transition-colors">Contact</a>
             </div>
           </div>
 
