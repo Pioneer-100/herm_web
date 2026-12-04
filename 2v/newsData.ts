@@ -95,16 +95,16 @@ export const newsItems: NewsItem[] = [
     category: 'Hermit Updates',
     date: 'Q3 2026 Update',
     readTime: '3 min read',
-    title: 'Cross-Regional Lessons: From Bui Reservoir Pumped Hydro & Floating PV to SADC Basins',
+    title: 'Cross-Regional Lessons: From Bui Reservoir Hydro-Solar & Floating PV to SADC Basins',
     summary:
-      'Technical insights from West African reservoir hybridisation continue to inform scalable floating solar and storage blueprints in Southern Africa.',
+      'Operational precedents from Ghana’s landmark Bui hydro-solar benchmark continue to inspire scalable floating solar and hydro-hybrid blueprints in Southern Africa.',
     body: [
-      'Drawing on collaborative advisory experience around Ghana’s Bui Reservoir—spanning floating solar PV integration, pumped hydro storage evaluation, and institutional rooftop deployment—Hermit applies proven operational lessons to SADC water basins.',
+      'Ghana’s Bui Reservoir stands as a pioneering continental benchmark—demonstrating how floating and utility-scale solar PV can complement existing hydropower infrastructure to support grid stability. Hermit looks to this precedent when advising on scalable hydro-solar concepts for SADC water basins.',
       'Key engineering priorities include mooring design for seasonal reservoir level fluctuations, corrosion-resistant anchoring, and coordinated dispatch between solar inverters and synchronous hydro generators.'
     ],
     source: 'Hermit Engineering Team',
     location: 'Ghana & Zimbabwe',
-    tags: ['Bui Power Authority', 'Pumped Hydro', 'Regional Exchange']
+    tags: ['Bui Benchmark', 'Hydro-Solar Hybrid', 'Regional Exchange']
   },
   {
     id: 'sadc-renewable-status-reporting',

@@ -17,7 +17,7 @@ import logoSadelec from './logo-sadelec.png';
 import logoRen21 from './logo-ren21.png';
 import logoAu from './logo-au.png';
 import { MetricCounter } from './MetricCounter';
-import { newsItems, type NewsCategory } from './newsData';
+import { newsItems } from './newsData';
 import { NewsPage } from './NewsPage';
 import { 
   Shield, Zap, Globe, TrendingUp, Award, ArrowRight, 
@@ -25,7 +25,7 @@ import {
   ChevronRight, ChevronLeft, Menu, X, Building2, Users, FileText, Flame, 
   Cpu, Compass, ArrowUpRight, Check, HelpCircle, Layers, Clock,
   Sun, Sparkles, Waves, ArrowDownRight, SlidersHorizontal, Eye,
-  Newspaper, Calendar
+  Newspaper, Calendar, Moon
 } from 'lucide-react';
 
 const DEFAULT_PAGE_TITLE = 'Hermit | Clean Energy, Climate Resilience & Infrastructure Solutions';
@@ -63,7 +63,6 @@ export default function App() {
   const [activeNexusTab, setActiveNexusTab] = useState<'energy' | 'water' | 'food' | 'waste'>('energy');
   const [projectFilter, setProjectFilter] = useState<string>('all');
   const [isProjectsDrawerOpen, setIsProjectsDrawerOpen] = useState(false);
-  const [newsFilter, setNewsFilter] = useState<'all' | NewsCategory>('all');
   const [newsRoute, setNewsRoute] = useState<{ isNewsPage: boolean; articleId: string | null }>(() => parseNewsRoute());
   const pendingScrollSectionRef = useRef<string | null>(null);
   const [stackIndex, setStackIndex] = useState(0);
@@ -90,9 +89,8 @@ export default function App() {
     pillInactive: "bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400"
   };
   
-  // Interactive Hydro-Solar Hybrid Calculator
-  const [solarCapacityMW, setSolarCapacityMW] = useState<number>(5.4);
-  const [hydroCapacityMW, setHydroCapacityMW] = useState<number>(5.0);
+  // Interactive Hydro-Solar Dispatch Mode (Qualitative)
+  const [hybridDispatchMode, setHybridDispatchMode] = useState<'daytime' | 'evening'>('daytime');
 
   // Inquiry prefill message and form submission state
   const [inquiryScope, setInquiryScope] = useState<string>('');
@@ -182,6 +180,7 @@ export default function App() {
 
   useEffect(() => {
     if (newsRoute.isNewsPage) {
+      setIsVideoLoaded(false);
       const article = newsRoute.articleId
         ? newsItems.find((item) => item.id === newsRoute.articleId)
         : null;
@@ -245,33 +244,14 @@ export default function App() {
     navigateToHomeSection('contact');
   };
 
-  const filteredNews = newsFilter === 'all'
-    ? newsItems
-    : newsItems.filter((item) => item.category === newsFilter);
-
-  const newsCategories: Array<{ id: 'all' | NewsCategory; label: string; count: number }> = [
-    { id: 'all', label: 'All Briefings', count: newsItems.length },
-    { id: 'Hermit Updates', label: 'Hermit Updates', count: newsItems.filter((i) => i.category === 'Hermit Updates').length },
-    { id: 'Energy News', label: 'Energy News', count: newsItems.filter((i) => i.category === 'Energy News').length },
-    { id: 'Policy & SADC', label: 'Policy & SADC', count: newsItems.filter((i) => i.category === 'Policy & SADC').length }
-  ];
-
-  const prefillWithCalculator = () => {
-    const text = `Preliminary assessment request for a Hydro-Solar Hybrid system: ${solarCapacityMW} MWp Floating Solar array combined with a ${hydroCapacityMW} MW Hydroelectric scheme (Estimated joint yield: ${(totalHybridMWh / 1000).toFixed(1)} GWh/yr, ~${blendedCapacityFactor}% blended capacity factor).`;
-    setInquiryScope(text);
+  const requestHybridScoping = () => {
+    setContactPackage('Floating Solar / Hydro-Hybrid Study');
+    setInquiryScope('Requesting site-specific feasibility scoping for a Floating Solar & Hydro-Solar Hybrid project.');
     const contactSection = document.getElementById('contact');
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  // Calculations based on PVsyst case study (Page 8: 5.437 MWp solar -> 10,614 MWh; 5 MW hydro -> 23,161 MWh)
-  const estimatedSolarMWh = Math.round(solarCapacityMW * (10614 / 5.437));
-  const estimatedHydroMWh = Math.round(hydroCapacityMW * (23161 / 5.0));
-  const totalHybridMWh = estimatedSolarMWh + estimatedHydroMWh;
-  const blendedCapacityFactor = (((totalHybridMWh) / ((solarCapacityMW + hydroCapacityMW) * 8760)) * 100).toFixed(1);
-  // Estimated water evaporation saved from floating solar: ~15,000 m³ per MWp per year
-  const estimatedWaterSavedM3 = Math.round(solarCapacityMW * 15200);
 
   // Quad Nexus Data
   const quadNexus = {
@@ -437,7 +417,6 @@ export default function App() {
   ];
 
   const partners = [
-    { name: "Bui Power Authority", role: "Floating Solar & Pumped Hydro", location: "Ghana" },
     { name: "UNIDO", role: "Development Programs", location: "International" },
     { name: "GIZ", role: "Development Programs", location: "International" },
     { name: "IDBZ", role: "Project Finance Partner", location: "Zimbabwe" },
@@ -456,9 +435,9 @@ export default function App() {
     { src: logoSadelec, alt: "SADELEC",            label: "SADELEC",            sub: "SADC Energy Solutions" },
     { src: logoRen21,   alt: "REN21",              label: "REN21",              sub: "SADC RE Status Reports" },
     { src: logoAu,      alt: "African Union",      label: "African Union",      sub: "AU Commission Policy", imgClass: "scale-[1.15]" },
-    { src: logoGHP,     alt: "Green Hybrid Power", label: "Green Hybrid Power", sub: "",                     imgClass: "scale-[1.2]" },
-    { src: logoMoE,     alt: "Min of Energy",      label: "Ministry of Energy", sub: "",                     imgClass: "scale-[1.8]" },
-    { src: logoWB,      alt: "World Bank",         label: "World Bank",         sub: "",                     imgClass: "scale-[1.45]" },
+    { src: logoGHP,     alt: "Green Hybrid Power", label: "Green Hybrid Power", sub: "",                     imgClass: "max-w-[90%]" },
+    { src: logoMoE,     alt: "Min of Energy",      label: "Ministry of Energy", sub: "",                     imgClass: "scale-[1.7]" },
+    { src: logoWB,      alt: "World Bank",         label: "World Bank",         sub: "",                     imgClass: "scale-[1.4]" },
     { src: logoIDC,     alt: "IDC South Africa",   label: "IDC South Africa",   sub: "" },
   ];
 
@@ -501,18 +480,11 @@ export default function App() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
           
           {/* Logo */}
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToHomeSection();
-            }}
-            className="flex items-center space-x-3 group"
-          >
+          <div className="flex items-center space-x-3">
             <img
               src={logoImg}
               alt="Hermit Sustainability Advisory"
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20 group-hover:scale-[1.02] transition-transform"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
             />
             <div>
               <span className="text-2xl font-black tracking-tight font-display text-slate-900">
@@ -522,7 +494,7 @@ export default function App() {
                 Sustainability Advisory
               </span>
             </div>
-          </a>
+          </div>
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center space-x-4 xl:space-x-6 text-sm xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap">
@@ -966,93 +938,175 @@ export default function App() {
 
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             
-            {/* Interactive Sizing Model */}
-            <div className={`lg:col-span-7 p-8 rounded-3xl shadow-xl transition-all ${currentTheme.cardBg}`}>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                <h3 className="font-bold text-lg font-display text-slate-900">Hybrid Array Output Simulator</h3>
-                <span className={`text-xs px-2.5 py-1 rounded font-semibold border ${currentTheme.badge}`}>
-                   
+            {/* Interactive Day/Night Hybrid Dispatch Explainer */}
+            <div className={`lg:col-span-7 p-6 sm:p-8 rounded-3xl shadow-xl transition-all ${currentTheme.cardBg}`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                <div>
+                  <h3 className="font-bold text-lg font-display text-slate-900">
+                    Hybrid Dispatch Architecture
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    How floating solar PV and existing hydro coordinate across daily and seasonal cycles.
+                  </p>
+                </div>
+                <span className={`text-[11px] px-2.5 py-1 rounded-full font-semibold border ${currentTheme.badge}`}>
+                  Shared Substation Model
                 </span>
               </div>
 
-              <div className="mt-6 space-y-6">
-                <div>
-                  <div className="flex justify-between text-sm font-semibold mb-2">
-                    <span className="text-slate-600">Floating Solar Capacity</span>
-                    <span className={`font-bold ${currentTheme.accentText}`}>{solarCapacityMW} MWp</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="1"
-                    max="50"
-                    step="0.5"
-                    value={solarCapacityMW}
-                    onChange={(e) => setSolarCapacityMW(parseFloat(e.target.value))}
-                    className={`w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer ${currentTheme.sliderAccent}`}
-                  />
-                  <div className="flex justify-between text-[11px] text-slate-600 mt-1">
-                    <span>1 MWp (Pilot Array)</span>
-                    <span>5.4 MWp (Benchmark Case)</span>
-                    <span>50 MWp (Utility Scale)</span>
+              {/* Mode Toggle */}
+              <div className="mt-5 grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => setHybridDispatchMode('daytime')}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                    hybridDispatchMode === 'daytime'
+                      ? 'bg-white text-emerald-800 shadow-sm border border-emerald-200'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Sun className="w-4 h-4 text-amber-500" />
+                  <span>Daytime Solar Peak</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHybridDispatchMode('evening')}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                    hybridDispatchMode === 'evening'
+                      ? 'bg-white text-emerald-800 shadow-sm border border-emerald-200'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Moon className="w-4 h-4 text-sky-600" />
+                  <span>Evening &amp; Dry-Season</span>
+                </button>
+              </div>
+
+              {/* 3-Node Architecture Flow */}
+              <div className="mt-6 grid sm:grid-cols-3 gap-3.5 items-stretch">
+                {/* Node 1: Floating Solar PV */}
+                <div
+                  className={`p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                    hybridDispatchMode === 'daytime'
+                      ? 'bg-amber-50/80 border-amber-300 shadow-md'
+                      : 'bg-slate-50/80 border-slate-200'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="p-2 rounded-xl bg-white border border-amber-200 text-amber-600">
+                        <Sun className="w-4 h-4" />
+                      </span>
+                      <span
+                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                          hybridDispatchMode === 'daytime'
+                            ? 'bg-amber-200/80 text-amber-900'
+                            : 'bg-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {hybridDispatchMode === 'daytime' ? 'Primary Feed' : 'Standby'}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900">Floating Solar Array</h4>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                      {hybridDispatchMode === 'daytime'
+                        ? 'Supplies daytime load via shared inverters while reservoir cooling sustains panel performance.'
+                        : 'Continues shading the reservoir surface to curb evaporation while inverters rest overnight.'}
+                    </p>
                   </div>
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-sm font-semibold mb-2">
-                    <span className="text-slate-600">Existing Hydro Plant Capacity</span>
-                    <span className={`font-bold ${currentTheme.accentSecondary}`}>{hydroCapacityMW} MW</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="1"
-                    max="100"
-                    step="1"
-                    value={hydroCapacityMW}
-                    onChange={(e) => setHydroCapacityMW(parseFloat(e.target.value))}
-                    className={`w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer ${currentTheme.sliderAccent}`}
-                  />
-                  <div className="flex justify-between text-[11px] text-slate-600 mt-1">
-                    <span>1 MW (Mini-Hydro)</span>
-                    <span>5 MW (Case Study)</span>
-                    <span>100 MW (Reservoir Hydro)</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 text-center">
-                  <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
-                    <span className="text-[10px] text-slate-600 uppercase font-bold">Solar Generation</span>
-                    <p className={`text-base sm:text-lg font-black mt-1 ${currentTheme.accentText}`}>{estimatedSolarMWh.toLocaleString()} MWh/yr</p>
-                    <p className="text-[10px] text-slate-600 font-medium"></p>
-                  </div>
-                  <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
-                    <span className="text-[10px] text-slate-600 uppercase font-bold">Hydro Generation</span>
-                    <p className={`text-base sm:text-lg font-black mt-1 ${currentTheme.accentSecondary}`}>{estimatedHydroMWh.toLocaleString()} MWh/yr</p>
-                    <p className="text-[10px] text-slate-600 font-medium">52.9% Capacity Factor</p>
-                  </div>
-                  <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
-                    <span className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-center gap-1">
-                      <Droplets className="w-3 h-3 text-emerald-600" /> Water Saved
-                    </span>
-                    <p className="text-base sm:text-lg font-black text-emerald-700 mt-1">{(estimatedWaterSavedM3 / 1000).toFixed(0)}k m³/yr</p>
-                    <p className="text-[10px] text-slate-600 font-medium">Reduced Evaporation</p>
-                  </div>
-                  <div className={`p-3 rounded-xl ${currentTheme.cardInner} border border-emerald-500/40`}>
-                    <span className={`text-[10px] uppercase font-bold ${currentTheme.accentText}`}>Hybrid Yield</span>
-                    <p className="text-base sm:text-lg font-black text-slate-900 mt-1">{(totalHybridMWh / 1000).toFixed(1)} GWh/yr</p>
-                    <p className={`text-[10px] ${currentTheme.accentText}`}>{blendedCapacityFactor}% Blended Factor</p>
+                {/* Node 2: Existing Hydropower */}
+                <div
+                  className={`p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                    hybridDispatchMode === 'evening'
+                      ? 'bg-sky-50/80 border-sky-300 shadow-md'
+                      : 'bg-emerald-50/50 border-emerald-200'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="p-2 rounded-xl bg-white border border-sky-200 text-sky-700">
+                        <Waves className="w-4 h-4" />
+                      </span>
+                      <span
+                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                          hybridDispatchMode === 'evening'
+                            ? 'bg-sky-200/80 text-sky-900'
+                            : 'bg-emerald-100 text-emerald-800'
+                        }`}
+                      >
+                        {hybridDispatchMode === 'evening' ? 'Firming Load' : 'Water Saved'}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900">Hydropower Plant</h4>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                      {hybridDispatchMode === 'daytime'
+                        ? 'Throttles daytime turbine discharge so stored reservoir water and head are preserved.'
+                        : 'Dispatches conserved reservoir storage to firm evening peaks and dry-season demand.'}
+                    </p>
                   </div>
                 </div>
 
-                {/* Direct Action: Connect Simulator to Advisory Inquiry */}
-                <div className="pt-2">
-                  <button
-                    onClick={prefillWithCalculator}
-                    className={`w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider ${currentTheme.primaryBtn} flex items-center justify-center gap-2 transition-all`}
-                  >
-                    <span>Request Pre-Feasibility Assessment for {solarCapacityMW} MWp Solar + {hydroCapacityMW} MW Hydro</span>
-                    <ArrowDownRight className="w-4 h-4" />
-                  </button>
+                {/* Node 3: Shared Grid Interconnect */}
+                <div className="p-4 rounded-2xl border border-emerald-400/60 bg-emerald-50/70 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="p-2 rounded-xl bg-white border border-emerald-200 text-emerald-700">
+                        <Zap className="w-4 h-4" />
+                      </span>
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                        24/7 Asset
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900">Shared Substation</h4>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                      {hybridDispatchMode === 'daytime'
+                        ? 'Routes solar generation over existing transmission lines with no new corridor buildout.'
+                        : 'Maintains steady dispatchable grid injection using the exact same transformer and line.'}
+                    </p>
+                  </div>
                 </div>
+              </div>
+
+              {/* Qualitative Value Summary */}
+              <div className="mt-5 grid sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200">
+                <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
+                  <span className="text-[10px] text-emerald-700 uppercase font-bold flex items-center gap-1">
+                    <Droplets className="w-3.5 h-3.5" /> Reservoir Co-Benefit
+                  </span>
+                  <p className="text-xs font-semibold text-slate-800 mt-1">
+                    Reduces surface evaporation &amp; preserves hydro head
+                  </p>
+                </div>
+                <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
+                  <span className="text-[10px] text-emerald-700 uppercase font-bold flex items-center gap-1">
+                    <Zap className="w-3.5 h-3.5" /> Grid Efficiency
+                  </span>
+                  <p className="text-xs font-semibold text-slate-800 mt-1">
+                    Avoids duplicate transmission &amp; substation CAPEX
+                  </p>
+                </div>
+                <div className={`p-3 rounded-xl ${currentTheme.cardInner}`}>
+                  <span className="text-[10px] text-emerald-700 uppercase font-bold flex items-center gap-1">
+                    <Shield className="w-3.5 h-3.5" /> Bankable Design
+                  </span>
+                  <p className="text-xs font-semibold text-slate-800 mt-1">
+                    Site-specific yield &amp; mooring modelled by Hermit
+                  </p>
+                </div>
+              </div>
+
+              {/* Direct Action: Connect to Advisory Inquiry */}
+              <div className="pt-5">
+                <button
+                  type="button"
+                  onClick={requestHybridScoping}
+                  className={`w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider ${currentTheme.primaryBtn} flex items-center justify-center gap-2 transition-all`}
+                >
+                  <span>Request Site-Specific Feasibility Scoping</span>
+                  <ArrowDownRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
@@ -1557,28 +1611,28 @@ export default function App() {
           </p>
         </div>
 
-        {/* Featured Case: Bui Power Authority */}
+        {/* Featured Benchmark: Bui Hydro-Solar Project */}
         <div className="mt-12 p-8 sm:p-10 rounded-3xl bg-white/85 backdrop-blur-md border border-emerald-500/20 shadow-xl">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                International Landmark Mandate
+                Continental Reference Benchmark
               </span>
               <h3 className="mt-2 text-2xl font-bold font-display text-slate-900">
-                Bui Power Authority (Ghana) Collaboration
+                Bui Hydro-Solar Hybrid Project (Ghana)
               </h3>
               <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                Strategic technical advisory addressing floating solar PV integration on the Bui Reservoir, pumped hydro storage feasibility for grid stability, and institutional rooftop solar PV for community resilience.
+                A pioneering African hydro-solar precedent that we look up to and benchmarks against demonstrating how floating and utility scale solar PV can operate alongside existing hydropower infrastructure to strengthen grid stability.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="text-xs bg-emerald-50 px-3 py-1 rounded-md font-semibold border border-emerald-200 text-emerald-800">
                   Floating Solar PV
                 </span>
                 <span className="text-xs bg-emerald-50 px-3 py-1 rounded-md font-semibold border border-emerald-200 text-emerald-800">
-                  Pumped Hydro Storage
+                  Hydro-Solar Hybridisation
                 </span>
                 <span className="text-xs bg-emerald-50 px-3 py-1 rounded-md font-semibold border border-emerald-200 text-emerald-800">
-                  Capacity Building
+                  African Precedent
                 </span>
               </div>
             </div>
@@ -1587,7 +1641,7 @@ export default function App() {
               <span className="text-4xl font-black text-emerald-700 font-display">100%</span>
               <p className="text-xs font-bold text-slate-900 mt-1">Proven Regional Replicability</p>
               <p className="text-[11px] text-slate-600 mt-1">
-                From Bui Reservoir to Lake Kariba, delivering scalable African hydro-solar solutions.
+                Drawing inspiration from Bui Reservoir(Ghana) toward Lake Kariba(Zimbabwe) and scalable African hydro-solar solutions.
               </p>
             </div>
           </div>
@@ -1613,7 +1667,7 @@ export default function App() {
                   style={{ width: '224px' }}
                 >
                   <div className="w-full h-28 flex items-center justify-center overflow-hidden">
-                    <div className="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                    <div className="w-full h-full flex items-center justify-center p-2 group-hover:scale-105 transition-transform duration-300">
                       <img
                         src={p.src}
                         alt={p.alt}
@@ -1647,32 +1701,9 @@ export default function App() {
             </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
-            {newsCategories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setNewsFilter(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
-                  newsFilter === cat.id ? currentTheme.pillActive : currentTheme.pillInactive
-                }`}
-              >
-                <span>{cat.label}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                    newsFilter === cat.id ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {cat.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* News Cards Grid */}
-          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredNews.map((item) => {
+          {/* News Headlines List */}
+          <div className="mt-10 max-w-4xl mx-auto rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-lg divide-y divide-slate-200/80 overflow-hidden">
+            {newsItems.map((item) => {
               const badgeStyles =
                 item.category === 'Hermit Updates'
                   ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
@@ -1681,50 +1712,36 @@ export default function App() {
                     : 'bg-sky-100 text-sky-900 border-sky-300';
 
               return (
-                <article
+                <a
                   key={item.id}
-                  onClick={() => openNewsPage(item.id)}
-                  className={`group cursor-pointer p-6 rounded-2xl ${currentTheme.cardBg} transition-all duration-300 flex flex-col justify-between hover:-translate-y-1`}
+                  href={`#/news/${encodeURIComponent(item.id)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openNewsPage(item.id);
+                  }}
+                  className="group flex items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5 hover:bg-emerald-50/60 transition-colors"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs mb-3">
-                      <span className={`px-2.5 py-1 rounded-md font-semibold border ${badgeStyles}`}>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs mb-1.5">
+                      <span className={`px-2 py-0.5 rounded-md font-semibold border ${badgeStyles}`}>
                         {item.category}
                       </span>
-                      <span className="text-slate-600 flex items-center gap-1 text-[11px] font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-slate-500" /> {item.date}
+                      <span className="text-slate-500 flex items-center gap-1 text-[11px] font-medium">
+                        <Calendar className="w-3 h-3 text-slate-400" /> {item.date}
                       </span>
                     </div>
-
-                    <h3 className="text-lg font-bold font-display text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
+                    <h3 className="text-sm sm:text-base font-bold font-display text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
                       {item.title}
                     </h3>
-
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                      {item.summary}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium border border-slate-200/80"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <div className="text-[11px] text-slate-600 font-medium truncate">
-                      <span className="font-semibold text-slate-800">{item.source}</span> • {item.readTime}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 group-hover:text-emerald-800 shrink-0">
-                      Read Briefing <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </article>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 w-9 h-9 rounded-full border border-slate-200 bg-[#fdfbf7] group-hover:bg-emerald-600 group-hover:border-emerald-600 text-emerald-700 group-hover:text-white flex items-center justify-center transition-all"
+                  >
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </a>
               );
             })}
           </div>
@@ -1736,7 +1753,7 @@ export default function App() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-emerald-300 hover:border-emerald-500 text-emerald-800 hover:bg-emerald-50 text-sm font-bold shadow-sm transition-all"
             >
               <Newspaper className="w-4 h-4" />
-              <span>Open Dedicated Newsroom Page</span>
+              <span>Open Newsroom Page</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -1754,6 +1771,16 @@ export default function App() {
           </div>
 
           <div className="space-y-4">
+            <div className={`p-6 rounded-2xl ${currentTheme.cardBg} transition-all`}>
+              <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <HelpCircle className={`w-5 h-5 shrink-0 ${currentTheme.accentText}`} />
+                Why floating solar?
+              </h4>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed pl-7">
+                Floating solar unlocks clean generation across Zimbabwe’s 10,000+ dams and reservoirs without competing for arable land. Natural water-surface cooling improves PV efficiency, reservoir shading significantly curbs water evaporation, and arrays can hybridise directly with existing hydropower infrastructure to share substations and stabilize grid output.
+              </p>
+            </div>
+
             <div className={`p-6 rounded-2xl ${currentTheme.cardBg} transition-all`}>
               <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <HelpCircle className={`w-5 h-5 shrink-0 ${currentTheme.accentText}`} />

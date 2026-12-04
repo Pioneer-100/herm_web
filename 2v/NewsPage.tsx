@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Calendar,
   Check,
@@ -45,14 +44,12 @@ export function NewsPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedArticleId, setCopiedArticleId] = useState<string | null>(null);
 
-  const activeArticle: NewsItem | null = useMemo(() => {
-    if (!selectedArticleId) return null;
-    return newsItems.find((item) => item.id === selectedArticleId) ?? newsItems[0] ?? null;
+  const activeArticle: NewsItem = useMemo(() => {
+    if (!selectedArticleId) return newsItems[0];
+    return newsItems.find((item) => item.id === selectedArticleId) ?? newsItems[0];
   }, [selectedArticleId]);
 
-  const activeIndex = activeArticle
-    ? newsItems.findIndex((item) => item.id === activeArticle.id)
-    : -1;
+  const activeIndex = newsItems.findIndex((item) => item.id === activeArticle.id);
   const previousArticle = activeIndex > 0 ? newsItems[activeIndex - 1] : null;
   const nextArticle =
     activeIndex >= 0 && activeIndex < newsItems.length - 1
@@ -60,25 +57,25 @@ export function NewsPage({
       : null;
 
   const categories: Array<{ id: 'all' | NewsCategory; label: string; count: number }> = [
-    { id: 'all', label: 'All Briefings', count: newsItems.length },
+    { id: 'all', label: 'All', count: newsItems.length },
     {
       id: 'Hermit Updates',
-      label: 'Hermit Updates',
+      label: 'Hermit',
       count: newsItems.filter((i) => i.category === 'Hermit Updates').length,
     },
     {
       id: 'Energy News',
-      label: 'Energy News',
+      label: 'Energy',
       count: newsItems.filter((i) => i.category === 'Energy News').length,
     },
     {
       id: 'Policy & SADC',
-      label: 'Policy & SADC',
+      label: 'Policy',
       count: newsItems.filter((i) => i.category === 'Policy & SADC').length,
     },
   ];
 
-  const filteredNews = useMemo(() => {
+  const sidebarArticles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return newsItems.filter((item) => {
       const matchesCat = categoryFilter === 'all' || item.category === categoryFilter;
@@ -86,25 +83,11 @@ export function NewsPage({
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
         item.location.toLowerCase().includes(q) ||
-        item.source.toLowerCase().includes(q) ||
         item.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
   }, [categoryFilter, searchQuery]);
-
-  const relatedArticles = useMemo(() => {
-    if (!activeArticle) return newsItems.slice(0, 4);
-    return newsItems
-      .filter((item) => item.id !== activeArticle.id)
-      .sort((a, b) => {
-        const aSameCat = a.category === activeArticle.category ? 1 : 0;
-        const bSameCat = b.category === activeArticle.category ? 1 : 0;
-        return bSameCat - aSameCat;
-      })
-      .slice(0, 4);
-  }, [activeArticle]);
 
   const handleCopyLink = async (article: NewsItem) => {
     const shareUrl = `${window.location.origin}${window.location.pathname}#/news/${article.id}`;
@@ -132,50 +115,29 @@ export function NewsPage({
               <span>Back to Main Site</span>
             </button>
             <span className="text-slate-400">/</span>
-            <button
-              type="button"
-              onClick={() => onSelectArticle(null)}
-              className={`font-semibold transition-colors ${
-                activeArticle
-                  ? 'text-slate-600 hover:text-emerald-700'
-                  : 'text-emerald-800 font-bold'
-              }`}
-            >
-              Newsroom
-            </button>
-            {activeArticle && (
-              <>
-                <span className="text-slate-400">/</span>
-                <span className="text-emerald-800 font-bold truncate max-w-[220px] sm:max-w-md">
-                  {activeArticle.category}
-                </span>
-              </>
-            )}
+            <span className="font-semibold text-slate-600">Newsroom</span>
+            <span className="text-slate-400">/</span>
+            <span className="text-emerald-800 font-bold truncate max-w-[220px] sm:max-w-md">
+              {activeArticle.category}
+            </span>
           </div>
 
-          {activeArticle && (
-            <button
-              type="button"
-              onClick={() => onSelectArticle(null)}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
-            >
-              <Newspaper className="w-4 h-4" />
-              <span>Browse All Briefings ({newsItems.length})</span>
-            </button>
-          )}
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <Newspaper className="w-4 h-4 text-emerald-600" />
+            <span>{newsItems.length} Sector Briefings</span>
+          </span>
         </div>
 
-        {/* Dedicated Single Article View */}
-        {activeArticle ? (
-          <motion.div
+        {/* Dedicated Article Reader + Right Headlines Sidebar */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Main Editorial Column */}
+          <motion.article
             key={activeArticle.id}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="grid lg:grid-cols-12 gap-8 items-start"
+            className="lg:col-span-8 bg-[#fdfbf7]/95 backdrop-blur-md border border-emerald-200/90 rounded-3xl shadow-xl overflow-hidden"
           >
-            {/* Main Editorial Column */}
-            <article className="lg:col-span-8 bg-[#fdfbf7]/95 backdrop-blur-md border border-emerald-200/90 rounded-3xl shadow-xl overflow-hidden">
               <div className="p-6 sm:p-10 bg-white border-b border-slate-200/80">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs mb-4">
                   <span
@@ -340,228 +302,119 @@ export function NewsPage({
                   )}
                 </div>
               )}
-            </article>
+          </motion.article>
 
-            {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              <div className="bg-white/95 backdrop-blur-md border border-emerald-200 rounded-3xl p-6 shadow-lg">
-                <div className="flex items-center justify-between gap-2 mb-4">
+            {/* Right Tab: Frozen Headlines Sidebar ("More Sector Briefings") */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-28">
+              <div className="bg-white/95 backdrop-blur-md border border-emerald-200 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col lg:max-h-[calc(100vh-8.5rem)]">
+                <div className="flex items-center justify-between gap-2 mb-4 shrink-0">
                   <h2 className="text-base font-extrabold font-display text-slate-900 flex items-center gap-2">
                     <Newspaper className="w-4 h-4 text-emerald-600" />
                     More Sector Briefings
                   </h2>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(null)}
-                    className="text-xs font-bold text-emerald-700 hover:text-emerald-800"
-                  >
-                    View all
-                  </button>
+                  <span className="text-[11px] font-bold text-slate-500">
+                    {sidebarArticles.length} of {newsItems.length}
+                  </span>
                 </div>
 
-                <div className="space-y-3">
-                  {relatedArticles.map((item) => (
+                {/* Compact Search */}
+                <div className="relative mb-3 shrink-0">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Filter headlines..."
+                    className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#fdfbf7] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                  />
+                </div>
+
+                {/* Compact Category Filter Pills */}
+                <div className="flex flex-wrap gap-1.5 mb-4 shrink-0">
+                  {categories.map((cat) => (
                     <button
-                      key={item.id}
+                      key={cat.id}
                       type="button"
-                      onClick={() => onSelectArticle(item.id)}
-                      className="w-full text-left p-4 rounded-2xl border border-slate-200/90 hover:border-emerald-400 bg-[#fdfbf7] hover:bg-emerald-50/50 transition-all group"
+                      onClick={() => setCategoryFilter(cat.id)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                        categoryFilter === cat.id
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'bg-[#fdfbf7] text-slate-600 hover:bg-emerald-50 border border-slate-200'
+                      }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[11px] mb-1.5">
-                        <span
-                          className={`px-2 py-0.5 rounded font-semibold border ${getCategoryBadgeClasses(
-                            item.category
-                          )}`}
-                        >
-                          {item.category}
-                        </span>
-                        <span className="text-slate-500 font-medium">{item.date}</span>
-                      </div>
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">
-                        {item.summary}
-                      </p>
+                      {cat.label} ({cat.count})
                     </button>
                   ))}
                 </div>
-              </div>
 
-              <div className="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-emerald-700/40">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">
-                  Hermit Advisory Desk
-                </span>
-                <h3 className="mt-2 text-lg font-extrabold font-display leading-snug">
-                  Turn Sector Insights Into Bankable Assets
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                  From floating solar yield modelling to Class 5 feasibility and ESIA screening across SADC.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onBackHome('contact')}
-                  className="mt-4 w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  <span>Initiate Consultation</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                {/* Scrollable Headlines List */}
+                <div className="space-y-2.5 flex-1 min-h-0 max-h-[60vh] lg:max-h-none overflow-y-auto pr-1">
+                  {sidebarArticles.length === 0 ? (
+                    <div className="p-4 rounded-2xl bg-[#fdfbf7] border border-slate-200 text-center">
+                      <p className="text-xs font-semibold text-slate-700">
+                        No headlines match your filter.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          setCategoryFilter('all');
+                        }}
+                        className="mt-2 text-xs font-bold text-emerald-700 hover:underline"
+                      >
+                        Reset filters
+                      </button>
+                    </div>
+                  ) : (
+                    sidebarArticles.map((item) => {
+                      const isCurrent = activeArticle.id === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => onSelectArticle(item.id)}
+                          className={`w-full text-left p-3.5 rounded-2xl border transition-all group flex items-center justify-between gap-3 ${
+                            isCurrent
+                              ? 'border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-500/15'
+                              : 'border-slate-200/90 hover:border-emerald-400 bg-[#fdfbf7] hover:bg-emerald-50/50'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 text-[10px] mb-1">
+                              <span
+                                className={`px-2 py-0.5 rounded font-semibold border ${getCategoryBadgeClasses(
+                                  item.category
+                                )}`}
+                              >
+                                {item.category}
+                              </span>
+                              <span className="text-slate-500 font-medium">{item.date}</span>
+                            </div>
+                            <h3
+                              className={`text-xs sm:text-sm font-bold leading-snug ${
+                                isCurrent
+                                  ? 'text-emerald-900'
+                                  : 'text-slate-900 group-hover:text-emerald-800'
+                              }`}
+                            >
+                              {item.title}
+                            </h3>
+                          </div>
+                          <ChevronRight
+                            className={`w-4 h-4 shrink-0 transition-transform ${
+                              isCurrent
+                                ? 'text-emerald-700'
+                                : 'text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
               </div>
             </aside>
-          </motion.div>
-        ) : (
-          /* Newsroom Index Header when viewing all briefings */
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="text-center max-w-3xl mx-auto p-6 sm:p-10 rounded-3xl bg-[#fdfbf7]/95 backdrop-blur-md border border-emerald-200 shadow-lg mb-10"
-          >
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
-              <Newspaper className="w-3.5 h-3.5" /> Hermit Newsroom &amp; Sector Intelligence
-            </span>
-            <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-slate-900">
-              Updates &amp; Energy News
-            </h1>
-            <p className="mt-4 text-slate-700 text-sm sm:text-base font-medium leading-relaxed">
-              Dedicated briefings on Hermit Sustainability Advisory milestones, floating solar &amp; hydro-solar hybridisation, and clean-energy policy across Zimbabwe and SADC.
-            </p>
-          </motion.div>
-        )}
-
-        {/* Full News Archive / Filterable Grid */}
-        <section className={activeArticle ? 'mt-16 pt-12 border-t border-emerald-900/10' : ''}>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-[#fdfbf7]/90 backdrop-blur-md p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold font-display text-slate-900">
-                {activeArticle ? 'All Updates & Energy Briefings' : 'Latest Briefings'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Select any briefing below to read the full publication on this page.
-              </p>
-            </div>
-
-            {/* Search Input */}
-            <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search briefings, tags, locations..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-              />
-            </div>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="mb-8 flex flex-wrap items-center gap-2.5">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategoryFilter(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
-                  categoryFilter === cat.id
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400'
-                }`}
-              >
-                <span>{cat.label}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                    categoryFilter === cat.id
-                      ? 'bg-emerald-700 text-white'
-                      : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {cat.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Cards Grid */}
-          {filteredNews.length === 0 ? (
-            <div className="p-10 rounded-3xl bg-white border border-slate-200 text-center">
-              <p className="text-base font-bold text-slate-800">
-                No briefings match "{searchQuery}".
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setCategoryFilter('all');
-                }}
-                className="mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition-colors"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredNews.map((item) => {
-                const isCurrent = activeArticle?.id === item.id;
-                return (
-                  <article
-                    key={item.id}
-                    onClick={() => onSelectArticle(item.id)}
-                    className={`group cursor-pointer p-6 rounded-2xl bg-white transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ${
-                      isCurrent
-                        ? 'border-2 border-emerald-600 ring-4 ring-emerald-500/15 shadow-xl'
-                        : 'border border-emerald-200 hover:border-emerald-400 shadow-md hover:shadow-xl hover:shadow-emerald-950/10'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs mb-3">
-                        <span
-                          className={`px-2.5 py-1 rounded-md font-semibold border ${getCategoryBadgeClasses(
-                            item.category
-                          )}`}
-                        >
-                          {item.category}
-                        </span>
-                        <span className="text-slate-600 flex items-center gap-1 text-[11px] font-medium">
-                          <Calendar className="w-3.5 h-3.5 text-slate-500" /> {item.date}
-                        </span>
-                      </div>
-
-                      <h3 className="text-lg font-bold font-display text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-
-                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                        {item.summary}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium border border-slate-200/80"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                      <div className="text-[11px] text-slate-600 font-medium truncate">
-                        <span className="font-semibold text-slate-800">{item.source}</span> •{' '}
-                        {item.readTime}
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 group-hover:text-emerald-800 shrink-0">
-                        {isCurrent ? 'Currently Reading' : 'Read Briefing'}
-                        <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
+        </div>
       </div>
     </main>
   );
