@@ -614,8 +614,8 @@ export default function App() {
       {newsRoute.isNewsPage ? (
         <NewsPage
           selectedArticleId={newsRoute.articleId}
-          onSelectArticle={(articleId) => openNewsPage(articleId)}
-          onBackHome={(sectionId) => navigateToHomeSection(sectionId)}
+          onSelectArticle={(articleId: string | null) => openNewsPage(articleId)}
+          onBackHome={(sectionId?: string) => navigateToHomeSection(sectionId)}
           onDiscussTopic={handleDiscussNewsTopic}
         />
       ) : (
