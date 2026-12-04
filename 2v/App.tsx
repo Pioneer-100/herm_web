@@ -1858,7 +1858,7 @@ export default function App() {
                 <div>
                   <p className="text-xs uppercase font-bold text-slate-600">Corporate Enquiries</p>
                   <p className="text-sm font-semibold text-slate-900">info@hermitsustainability.co.zw</p>
-                  <p className="text-xs text-slate-600">hermitinfopack@gmail.com</p>
+                  <p className="text-sm font-semibold text-slate-900">hermitinfopack@gmail.com</p>
                 </div>
               </div>
             </div>
