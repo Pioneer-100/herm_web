@@ -593,7 +593,7 @@ export default function App() {
       ) : (
         <>
       {/* Hero Section with Custom Background Image / Video */}
-      <section id="home" className="scroll-mt-24 relative min-h-[calc(100vh-7.5rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
+      <section id="home" className="scroll-mt-24 relative min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
           {/* 1. Alternate Background (Wind Turbine / Solar) */}
           <div className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${isVideoLoaded ? "opacity-0" : "opacity-100"}`}>
