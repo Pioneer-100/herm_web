@@ -73,7 +73,7 @@ export default function App() {
   const currentTheme = {
     name: "Light Modern",
     bgRoot: "bg-[#fdfbf7]",
-    sectionAlt: "bg-[#f7f3eb]/72 backdrop-blur-[2px] border-y border-amber-900/10",
+    sectionAlt: "bg-[#f7f3eb]/75 backdrop-blur-[2px] border-y border-amber-900/10",
     sectionTranslucent: "bg-[#f7f3eb]/50",
     badge: "border-emerald-400/70 bg-emerald-100 text-emerald-800 font-semibold",
     headlineGradient: "from-white via-emerald-100 to-teal-200",
@@ -676,7 +676,7 @@ export default function App() {
       </section>
 
       {/* About & Mission Section */}
-      <section id="about" className={`py-24 ${currentTheme.sectionAlt} transition-colors`}>
+      <section id="about" className="py-24 bg-black/20 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             
@@ -684,17 +684,17 @@ export default function App() {
               <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border ${currentTheme.badge}`}>
                 Executive Overview
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-black drop-shadow-none leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] leading-tight">
                 Empowering Governments, Utilities, & Industries with Real Numbers, Not Assumptions
               </h2>
-              <p className="text-black text-base sm:text-lg leading-relaxed font-bold">
+              <p className="text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] text-base sm:text-lg leading-relaxed font-bold">
                 Hermit Sustainability is a Zimbabwean-owned renewable energy and sustainability consultancy. 
                 We bridge the gap between renewable energy innovation and practical, bankable project execution.
               </p>
-              <p className="text-black text-base sm:text-lg leading-relaxed font-bold">
+              <p className="text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] text-base sm:text-lg leading-relaxed font-bold">
                 Every recommendation is grounded in rigorous technical and financial modelling, whether that is a 
-                <strong className="font-black text-emerald-950 underline decoration-emerald-600 underline-offset-4"> simulation </strong> 
-                of a floating solar array or a <strong className="font-black text-black underline decoration-slate-900 underline-offset-4">first-principles hydraulic model </strong> 
+                <strong className="font-black text-emerald-200 underline decoration-emerald-300 underline-offset-4"> simulation </strong> 
+                of a floating solar array or a <strong className="font-black text-white underline decoration-white/90 underline-offset-4">first-principles hydraulic model </strong> 
                 of an existing hydro plant, so clients and their financiers make decisive capital commitments.
               </p>
 
