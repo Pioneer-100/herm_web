@@ -4,7 +4,7 @@ import heroBackgroundImg from './hero-bg.jpg';
 import heroPosterImg from './load-hero.jpg';
 import floatingSolarHybridImg from './floating-solar-hybrid.jpg';
 import logoImg from './logo.png';
-import globeBgImg from './logo.png';
+import siteBgImg from './site-leaves-bg.png';
 import navLeavesImg from './nav-leaves.jpg';
 import logoUnido from './logo-unido.png';
 import logoGiz from './logo-giz.png';
@@ -73,7 +73,7 @@ export default function App() {
   const currentTheme = {
     name: "Light Modern",
     bgRoot: "bg-[#fdfbf7]",
-    sectionAlt: "bg-[#f7f3eb]/80 border-y border-amber-900/10",
+    sectionAlt: "bg-[#f7f3eb]/72 backdrop-blur-[2px] border-y border-amber-900/10",
     sectionTranslucent: "bg-[#f7f3eb]/50",
     badge: "border-emerald-400/70 bg-emerald-100 text-emerald-800 font-semibold",
     headlineGradient: "from-white via-emerald-100 to-teal-200",
@@ -446,7 +446,7 @@ export default function App() {
     <div className={`relative isolate min-h-screen ${currentTheme.bgRoot} text-slate-900 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-500`}>
       {/* Background Hermit Logo: Fullscreen, hands holding globe fully visible */}
       <div
-        className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none flex items-center justify-center p-4 sm:p-8"
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none flex items-center justify-center"
         style={{
           position: 'fixed',
           top: 0,
@@ -464,9 +464,9 @@ export default function App() {
         aria-hidden="true"
       >
         <img
-          src={globeBgImg}
-          alt="Hands Holding Globe Background"
-          className="w-full h-full object-contain object-center max-w-5xl max-h-[90vh] pointer-events-none"
+          src={siteBgImg}
+          alt="Green botanical foliage background"
+          className="w-full h-full object-cover object-center pointer-events-none"
         />
       </div>
       <div className="relative z-10">
@@ -1143,7 +1143,7 @@ export default function App() {
 
       {/* Project Portfolio Highlights (Page 7) - Stack Showcase View */}
       <section id="portfolio" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 p-6 sm:p-8 rounded-3xl bg-[#fdfbf7]/90 backdrop-blur-md border border-amber-900/10 shadow-lg">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300">
               <Layers className="w-3.5 h-3.5 text-emerald-600" /> Defensible Track Record
@@ -1311,7 +1311,7 @@ export default function App() {
           </div>
 
           {/* Interactive Stack Controls Bar */}
-          <div className="mt-8 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 px-4 py-3 rounded-2xl bg-[#fdfbf7]/90 backdrop-blur-md border border-amber-900/10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium">
                 <span className={`w-2 h-2 rounded-full ${isStackPaused ? 'bg-amber-400' : 'bg-emerald-500 animate-pulse'}`} />
@@ -1777,7 +1777,7 @@ export default function App() {
       {/* Frequently Asked Questions (Page 9) */}
       <section id="faq" className="py-20 transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center max-w-xl mx-auto p-5 sm:p-6 rounded-3xl bg-[#fdfbf7]/90 backdrop-blur-md border border-amber-900/10 shadow-lg mb-12">
            
             <h2 className="mt-2 text-3xl font-extrabold font-display text-slate-900">
               Frequently Asked Questions
