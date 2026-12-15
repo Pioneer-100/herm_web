@@ -76,7 +76,7 @@ export default function App() {
     sectionAlt: "bg-[#f7f3eb]/75 backdrop-blur-[2px] border-y border-amber-900/10",
     sectionTranslucent: "bg-[#f7f3eb]/50",
     badge: "border-emerald-400/70 bg-emerald-100 text-emerald-800 font-semibold",
-    headlineGradient: "from-white via-emerald-100 to-teal-200",
+    headlineGradient: "from-white via-emerald-100 to-emerald-200",
     primaryBtn: "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 font-bold",
     secondaryBtn: "border-2 border-slate-700 text-slate-700 hover:bg-slate-700 hover:text-white",
     accentText: "text-emerald-800",
@@ -476,7 +476,7 @@ export default function App() {
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="sticky top-0 z-50 overflow-hidden border-b border-emerald-200 shadow-sm transition-colors bg-[#dafbea]"
+        className="sticky top-0 z-50 overflow-hidden border-b border-emerald-200 shadow-sm transition-colors bg-emerald-100"
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
           
@@ -555,7 +555,7 @@ export default function App() {
 
         {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-emerald-200 bg-[#dafbea] px-6 py-6 space-y-3 font-medium shadow-lg">
+          <div className="lg:hidden border-b border-emerald-200 bg-emerald-100 px-6 py-6 space-y-3 font-medium shadow-lg">
             <a href="#" onClick={(e) => { e.preventDefault(); navigateToHomeSection(); }} className="block py-2 text-slate-700 hover:text-emerald-600">Home</a>
             <a href="#about" onClick={(e) => { e.preventDefault(); navigateToHomeSection('about'); }} className="block py-2 text-slate-700 hover:text-emerald-600">About Hermit</a>
             <a href="#nexus" onClick={(e) => { e.preventDefault(); navigateToHomeSection('nexus'); }} className="block py-2 text-slate-700 hover:text-emerald-600">Quad Nexus Solutions</a>
@@ -2020,7 +2020,7 @@ export default function App() {
       )}
 
       {/* Footer (Page 1 & 10) */}
-      <footer className="bg-gradient-to-b from-emerald-100/95 via-emerald-100/80 to-lime-100/75 text-slate-700 py-14 border-t border-emerald-200/80">
+      <footer className="bg-gradient-to-b from-emerald-100/95 via-emerald-100/85 to-emerald-50/90 text-slate-700 py-14 border-t border-emerald-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-emerald-200/80">
             <a

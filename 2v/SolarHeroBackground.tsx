@@ -24,7 +24,7 @@ export function SolarHeroBackground() {
             <stop offset="0%" stopColor="#fffae0" stopOpacity="0.95" />
             <stop offset="15%" stopColor="#fde047" stopOpacity="0.75" />
             <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.45" />
-            <stop offset="60%" stopColor="#10b981" stopOpacity="0.2" />
+            <stop offset="60%" stopColor="#5e7e22" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#071212" stopOpacity="0" />
           </radialGradient>
 
@@ -47,7 +47,7 @@ export function SolarHeroBackground() {
           <linearGradient id="panelReflection" x1="30%" y1="0%" x2="70%" y2="100%">
             <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.45" />
             <stop offset="30%" stopColor="#38bdf8" stopOpacity="0.25" />
-            <stop offset="60%" stopColor="#10b981" stopOpacity="0.08" />
+            <stop offset="60%" stopColor="#5e7e22" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#06121c" stopOpacity="0" />
           </linearGradient>
 

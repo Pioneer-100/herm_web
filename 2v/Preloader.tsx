@@ -104,7 +104,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             <div className="w-64 space-y-2">
               <div className="w-full h-1 bg-emerald-950/80 rounded-full overflow-hidden border border-emerald-900/40">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-300"
+                  className="h-full bg-gradient-to-r from-emerald-500 via-emerald-300 to-amber-300"
                   style={{ width: `${progress}%` }}
                   transition={{ ease: 'linear' }}
                 />

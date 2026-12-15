@@ -246,7 +246,7 @@ export function NewsPage({
                 </div>
 
                 {/* Article Bottom CTA */}
-                <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-lime-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-100/60 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-base font-bold font-display text-slate-900">
                       Exploring a mandate related to this briefing?
