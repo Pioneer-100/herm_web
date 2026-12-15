@@ -63,6 +63,7 @@ export default function App() {
   const [activeNexusTab, setActiveNexusTab] = useState<'energy' | 'water' | 'food' | 'waste'>('energy');
   const [projectFilter, setProjectFilter] = useState<string>('all');
   const [isProjectsDrawerOpen, setIsProjectsDrawerOpen] = useState(false);
+  const [showAllHomeNews, setShowAllHomeNews] = useState(false);
   const [newsRoute, setNewsRoute] = useState<{ isNewsPage: boolean; articleId: string | null }>(() => parseNewsRoute());
   const pendingScrollSectionRef = useRef<string | null>(null);
   const [stackIndex, setStackIndex] = useState(0);
@@ -1703,7 +1704,7 @@ export default function App() {
 
           {/* News Headlines List */}
           <div className="mt-10 max-w-4xl mx-auto rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-lg divide-y divide-slate-200/80 overflow-hidden">
-            {newsItems.map((item) => {
+            {(showAllHomeNews ? newsItems : newsItems.slice(0, 6)).map((item) => {
               const badgeStyles =
                 item.category === 'Hermit Updates'
                   ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
@@ -1746,7 +1747,20 @@ export default function App() {
             })}
           </div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {newsItems.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setShowAllHomeNews((prev) => !prev)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#fdfbf7] border border-slate-300 hover:border-emerald-500 text-slate-800 hover:text-emerald-800 hover:bg-white text-sm font-bold shadow-sm transition-all"
+              >
+                <span>
+                  {showAllHomeNews
+                    ? 'Show Fewer Headlines'
+                    : `View All ${newsItems.length} Headlines`}
+                </span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => openNewsPage(null)}
