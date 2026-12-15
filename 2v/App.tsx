@@ -444,9 +444,9 @@ export default function App() {
 
   return (
     <div className={`relative isolate min-h-screen ${currentTheme.bgRoot} text-slate-900 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-500`}>
-      {/* Background Hermit Logo: Fullscreen, hands holding globe fully visible */}
+      {/* Fullscreen Foliage Background: Portrait blur & dim so foreground data stays in sharp focus */}
       <div
-        className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none flex items-center justify-center"
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none flex items-center justify-center bg-slate-950"
         style={{
           position: 'fixed',
           top: 0,
@@ -466,7 +466,7 @@ export default function App() {
         <img
           src={siteBgImg}
           alt="Green botanical foliage background"
-          className="w-full h-full object-cover object-center pointer-events-none"
+          className="w-full h-full object-cover object-center pointer-events-none blur-md scale-110 opacity-65 brightness-90"
         />
       </div>
       <div className="relative z-10">
