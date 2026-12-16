@@ -112,7 +112,7 @@ export function NewsPage({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-800 font-semibold transition-all shadow-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Main Site</span>
+              <span>Back to Home</span>
             </button>
             <span className="text-slate-400">/</span>
             <span className="font-semibold text-slate-600">Newsroom</span>
