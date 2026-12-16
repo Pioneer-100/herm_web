@@ -305,7 +305,7 @@ export function NewsPage({
           </motion.article>
 
             {/* Right Tab: Frozen Headlines Sidebar ("More Sector Briefings") */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28">
+            <aside className="lg:col-span-4 lg:sticky lg:top-36">
               <div className="bg-white/95 backdrop-blur-md border border-emerald-200 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col lg:max-h-[calc(100vh-8.5rem)]">
                 <div className="flex items-center justify-between gap-2 mb-4 shrink-0">
                   <h2 className="text-base font-extrabold font-display text-slate-900 flex items-center gap-2">

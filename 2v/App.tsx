@@ -478,27 +478,61 @@ export default function App() {
         transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="sticky top-0 z-50 overflow-hidden border-b border-emerald-200 shadow-sm transition-colors bg-emerald-100"
       >
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
-          
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          {/* Left Spacer to keep Logo centered */}
+          <div className="col-start-1 justify-self-start" aria-hidden="true" />
+
+          {/* Centered Logo */}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToHomeSection();
+            }}
+            className="col-start-2 justify-self-center flex items-center space-x-3"
+          >
             <img
               src={logoImg}
               alt="Hermit Sustainability Advisory"
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
             />
             <div>
-              <span className="text-2xl font-black tracking-tight font-display text-slate-900">
+              <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-slate-900">
                 HERMIT
               </span>
-              <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600">
+              <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600">
                 Sustainability Advisory
               </span>
             </div>
-          </div>
+          </a>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center space-x-4 xl:space-x-6 text-sm xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap">
+          {/* Right Action CTA & Mobile Menu Button */}
+          <div className="col-start-3 justify-self-end flex items-center gap-2">
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToHomeSection('contact');
+              }}
+              className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap ${currentTheme.primaryBtn} rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
+            >
+              <span>Initiate Study</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 text-slate-700 hover:text-slate-900"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Navigation Links Row (Centered beneath Logo) */}
+        <div className="hidden lg:flex items-center justify-center border-t border-emerald-200/80 h-11 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-6 xl:space-x-8 text-sm font-semibold text-slate-700 whitespace-nowrap">
             <a href="#" onClick={(e) => { e.preventDefault(); navigateToHomeSection(); }} className="hover:text-emerald-600 transition-colors">Home</a>
             <a href="#about" onClick={(e) => { e.preventDefault(); navigateToHomeSection('about'); }} className="hover:text-emerald-600 transition-colors">About</a>
             <a href="#nexus" onClick={(e) => { e.preventDefault(); navigateToHomeSection('nexus'); }} className="hover:text-emerald-600 transition-colors">Quad Nexus</a>
@@ -525,31 +559,6 @@ export default function App() {
               News
             </a>
             <a href="#faq" onClick={(e) => { e.preventDefault(); navigateToHomeSection('faq'); }} className="hover:text-emerald-600 transition-colors">FAQ</a>
-          </div>
-
-          {/* Right Action CTA */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToHomeSection('contact');
-              }}
-              className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 ${currentTheme.primaryBtn} rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
-            >
-              <span>Initiate Study</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-slate-900"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
           </div>
         </div>
 
@@ -594,7 +603,7 @@ export default function App() {
       ) : (
         <>
       {/* Hero Section with Custom Background Image / Video */}
-      <section id="home" className="scroll-mt-24 relative min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
+      <section id="home" className="scroll-mt-32 relative min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-7.75rem)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden w-full">
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
           {/* 1. Alternate Background (Wind Turbine / Solar) */}
           <div className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${isVideoLoaded ? "opacity-0" : "opacity-100"}`}>
