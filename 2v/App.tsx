@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import logoImg from './logo.png';
@@ -426,7 +426,7 @@ export default function App() {
               </div>
             </a>
 
-            {/* Right Column: Initiate Study CTA & Mobile Menu Button */}
+            {/* Right Column: Contact Us CTA & Mobile Menu Button */}
             <div className="col-start-3 justify-self-end flex items-center gap-2">
               <a
                 href="#/contact"
@@ -440,7 +440,7 @@ export default function App() {
                     : SITE_THEME.primaryBtn
                 } rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
               >
-                <span>Initiate Study</span>
+                <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
 
