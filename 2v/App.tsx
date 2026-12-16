@@ -598,7 +598,46 @@ export default function App() {
                 Africa-Facing.
               </p>
               <p className="text-slate-600">20 Aintree Road Highlands, Harare</p>
-              <div className="flex space-x-4">
+              <div className="flex flex-col items-center sm:items-end gap-2">
+                <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+                  Follow us
+                </span>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61596586334045&sk=about"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook (opens in a new tab)"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1877F2] transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.698 4.533-4.698 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.49 0-1.956.931-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.098 24 12.073z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://whatsapp.com/channel/0029Vb9r6ro65yD71s7dGH3Z"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp Channel (opens in a new tab)"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#25D366] transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.09 0C5.57 0 .26 5.31.26 11.84c0 2.09.55 4.13 1.59 5.93L.16 24l6.37-1.67a11.8 11.8 0 0 0 5.55 1.41h.01c6.52 0 11.83-5.31 11.83-11.84a11.77 11.77 0 0 0-3.4-8.42zm-8.43 18.2h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.79 9.79 0 0 1-1.51-5.19c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.02 6.96 2.88a9.77 9.77 0 0 1 2.88 6.96c0 5.43-4.41 9.83-9.79 9.83zm5.39-7.36c-.29-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.29-.77.96-.94 1.15-.17.2-.35.22-.64.07-.29-.15-1.24-.46-2.36-1.46a8.81 8.81 0 0 1-1.63-2.03c-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.24-.69.24-1.28.17-1.41-.07-.12-.27-.19-.56-.34z" />
+                    </svg>
+                  </a>
+                </div>
                 <a
                   href="http://www.hermitsustainability.com"
                   target="_blank"
