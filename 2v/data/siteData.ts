@@ -11,6 +11,11 @@ import logoAu from '../logo-au.png';
 
 export type NexusKey = 'energy' | 'water' | 'food' | 'waste';
 
+export interface NexusScopeItem {
+  title: string;
+  detail: string;
+}
+
 export interface NexusPillar {
   title: string;
   subtitle: string;
@@ -19,6 +24,9 @@ export interface NexusPillar {
   tag: string;
   synergy: string;
   applications: string[];
+  scopeTitle: string;
+  scopeSubtitle: string;
+  scopeItems: NexusScopeItem[];
 }
 
 export const quadNexus: Record<NexusKey, NexusPillar> = {
@@ -42,6 +50,22 @@ export const quadNexus: Record<NexusKey, NexusPillar> = {
       'BESS & Pumped Hydro',
       'Grid Protection Studies',
     ],
+    scopeTitle: 'Power & Grid Advisory Scope',
+    scopeSubtitle: 'Bankable generation & interconnection engineering from concept to commercial close.',
+    scopeItems: [
+      {
+        title: 'Solar & Hybrid Yield Modelling',
+        detail: 'PVsyst generation forecasts, reservoir mooring envelopes, and hydro-solar dispatch simulation.',
+      },
+      {
+        title: 'Grid Integration & Protection',
+        detail: 'Substation sharing, load-flow studies, power factor correction, and utility protection coordination.',
+      },
+      {
+        title: 'IPP Structuring & Bankable Tenders',
+        detail: 'Class 5 CAPEX/LCOE benchmarking, SPV setup, PPA framing, and EPC procurement packages.',
+      },
+    ],
   },
   water: {
     title: 'Water Management',
@@ -62,6 +86,22 @@ export const quadNexus: Record<NexusKey, NexusPillar> = {
       'Hydraulic Dam Modelling',
       'Evaporation Mitigation',
       'NSF-Certified Purification',
+    ],
+    scopeTitle: 'Hydrology & Water Systems Scope',
+    scopeSubtitle: 'Protecting water budgets, pumping reliability, and potable quality across basins and facilities.',
+    scopeItems: [
+      {
+        title: 'First-Principles Hydraulic Modelling',
+        detail: 'Catchment inflow balance, dam drawdown curves, evaporation reduction, and turbine head analysis.',
+      },
+      {
+        title: 'Solar Pumping & Conveyance Design',
+        detail: 'Variable-speed pump curves, PV array sizing, storage balancing, and pressurized irrigation hydraulics.',
+      },
+      {
+        title: 'Water Quality & Loss-Reduction Audits',
+        detail: 'Non-revenue water diagnostics and NSF-certified eSpring purification deployment for institutions & homes.',
+      },
     ],
   },
   food: {
@@ -84,6 +124,22 @@ export const quadNexus: Record<NexusKey, NexusPillar> = {
       'Export Cold Chains',
       'PAYG Asset Financing',
     ],
+    scopeTitle: 'Agri-Energy & Cold Chain Scope',
+    scopeSubtitle: 'Turning reliable clean energy into higher farm yields, value-addition, and bankable farmer credit.',
+    scopeItems: [
+      {
+        title: 'Seasonal Farm Load & Cold Chain Profiling',
+        detail: 'Irrigation, milling, curing, and packhouse refrigeration load curves matched to solar & BESS profiles.',
+      },
+      {
+        title: 'Agrivoltaics & Dual-Use Land Design',
+        detail: 'Co-optimizing elevated PV geometry, crop shading microclimates, and microgrid reliability.',
+      },
+      {
+        title: 'PAYG & Outgrower Financing Models',
+        detail: 'Affordable tariff engineering, mobile metering structures, and bankable cooperative investment cases.',
+      },
+    ],
   },
   waste: {
     title: 'Waste to Energy',
@@ -104,6 +160,22 @@ export const quadNexus: Record<NexusKey, NexusPillar> = {
       'Biomass Valorisation',
       'Industrial Heat Recapture',
       'Carbon Offset Structuring',
+    ],
+    scopeTitle: 'Circular Bio-Energy Advisory Scope',
+    scopeSubtitle: 'Converting organic liabilities into dispatchable biogas, process heat, and carbon revenue.',
+    scopeItems: [
+      {
+        title: 'Feedstock & Calorific Resource Audits',
+        detail: 'Mapping seasonal agro-processing residues, abattoir effluent, and municipal organics supply chains.',
+      },
+      {
+        title: 'Anaerobic Digester & CHP Sizing',
+        detail: 'Methane yield engineering, biogas scrubbing, combined heat-and-power sizing, and bio-slurry reuse.',
+      },
+      {
+        title: 'Circular Compliance & Carbon Monetisation',
+        detail: 'Environmental permitting, industrial off-take economics, and verified emissions-reduction structuring.',
+      },
     ],
   },
 };
