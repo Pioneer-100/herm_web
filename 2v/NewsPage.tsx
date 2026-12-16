@@ -90,7 +90,7 @@ export function NewsPage({
   }, [categoryFilter, searchQuery]);
 
   const handleCopyLink = async (article: NewsItem) => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}#/news/${article.id}`;
+    const shareUrl = `${window.location.origin}/news/${encodeURIComponent(article.id)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedArticleId(article.id);

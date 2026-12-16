@@ -18,7 +18,9 @@ import { ProjectAsset } from './data/siteData';
 import { PageId, RouteState, SITE_THEME } from './types';
 
 const DEFAULT_PAGE_TITLE =
-  'Hermit | Clean Energy, Climate Resilience & Infrastructure Solutions';
+  'Clean Energy Advisory in Zimbabwe | Hermit';
+
+const SITE_URL = 'https://www.hermitsustainability.com';
 
 const PAGE_TITLES: Record<PageId, string> = {
   home: DEFAULT_PAGE_TITLE,
@@ -31,6 +33,29 @@ const PAGE_TITLES: Record<PageId, string> = {
   news: 'Updates & Energy News | Hermit Sustainability Advisory',
   faq: 'Frequently Asked Questions | Hermit Sustainability Advisory',
   contact: 'Contact Harare Office | Hermit Sustainability Advisory',
+};
+
+const PAGE_DESCRIPTIONS: Record<PageId, string> = {
+  home:
+    'Zimbabwean clean energy consultancy providing floating solar, hydro-solar hybrid, water, food security, and waste-to-energy advisory across Africa.',
+  about:
+    'Learn about Hermit Sustainability Advisory, a Zimbabwean-owned renewable energy consultancy connecting clean technology with bankable project development across Africa.',
+  nexus:
+    'Explore Hermit’s Quad Nexus advisory across energy, water, food security, and waste-to-energy, with sector-specific engineering and project development support.',
+  hybrid:
+    'Explore floating solar and hydro-solar hybrid advisory in Zimbabwe, including feasibility, yield modelling, shared grid infrastructure, and project bankability.',
+  portfolio:
+    'Review Hermit’s project portfolio across floating solar, hydro-solar hybrid, utility-scale solar, and hydropower in Zimbabwe and Southern Africa.',
+  process:
+    'Learn about Hermit Sustainability Advisory’s six-stage project engagement process, from initial brief to a bankable recommendation.',
+  partnerships:
+    'Explore Hermit’s regional partnerships with development institutions, utilities, investors, and public-sector organizations across Africa.',
+  news:
+    'Read updates and reporting on Zimbabwe’s renewable energy, hydropower, electricity policy, and Southern African energy developments.',
+  faq:
+    'Find answers about Hermit’s floating solar, hydro-solar hybrid, energy advisory, engagement process, and project verification.',
+  contact:
+    'Contact Hermit Sustainability Advisory in Harare, Zimbabwe, to discuss clean energy feasibility, floating solar, hydro-solar hybrid, or project development.',
 };
 
 const VALID_PAGES: Exclude<PageId, 'home' | 'news'>[] = [
@@ -90,12 +115,12 @@ function parseRoute(): RouteState {
   return { page: 'home', articleId: null };
 }
 
-function getHashForRoute(page: PageId, articleId: string | null = null): string {
-  if (page === 'home') return '#/';
+function getPathForRoute(page: PageId, articleId: string | null = null): string {
+  if (page === 'home') return '/';
   if (page === 'news') {
-    return articleId ? `#/news/${encodeURIComponent(articleId)}` : '#/news';
+    return articleId ? `/news/${encodeURIComponent(articleId)}` : '/news';
   }
-  return `#/${page}`;
+  return `/${page}`;
 }
 
 export default function App() {
@@ -142,28 +167,39 @@ export default function App() {
       setIsVideoLoaded(false);
     }
 
-    if (route.page === 'news') {
-      const article = route.articleId
+    const article =
+      route.page === 'news' && route.articleId
         ? newsItems.find((item) => item.id === route.articleId)
         : null;
-      document.title = article
-        ? `${article.title} | Hermit News`
-        : PAGE_TITLES.news;
-    } else {
-      document.title = PAGE_TITLES[route.page];
-    }
+    const pageTitle = article ? `${article.title} | Hermit News` : PAGE_TITLES[route.page];
+    const pageDescription = article?.summary ?? PAGE_DESCRIPTIONS[route.page];
+    const canonicalPath = route.page === 'news' && route.articleId && !article
+      ? '/news'
+      : getPathForRoute(route.page, route.articleId);
+    const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+
+    document.title = pageTitle;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', pageDescription);
+    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', pageTitle);
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', pageDescription);
+    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+    document.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.setAttribute(
+      'content',
+      article ? 'article' : 'website'
+    );
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', pageDescription);
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
 
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [route]);
 
   const navigateToPage = (page: PageId, articleId: string | null = null) => {
     setMobileMenuOpen(false);
-    const targetHash = getHashForRoute(page, articleId);
-    const baseUrl = `${window.location.pathname}${window.location.search}`;
-    const nextUrl = page === 'home' ? `${baseUrl}#/` : `${baseUrl}${targetHash}`;
+    const targetPath = getPathForRoute(page, articleId);
 
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', nextUrl);
+    if (window.location.pathname !== targetPath || window.location.search || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
     }
     setRoute({ page, articleId });
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -386,7 +422,7 @@ export default function App() {
             {/* Left Column: Mobile logo */}
             <div className="col-start-1 justify-self-start flex items-center">
               <a
-                href="#/"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToPage('home');
@@ -404,7 +440,7 @@ export default function App() {
 
             {/* Center Column: Brand Identity */}
             <a
-              href="#/"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigateToPage('home');
@@ -429,7 +465,7 @@ export default function App() {
             {/* Right Column: Contact Us CTA & Mobile Menu Button */}
             <div className="col-start-3 justify-self-end flex items-center gap-2">
               <a
-                href="#/contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToPage('contact');
@@ -463,7 +499,7 @@ export default function App() {
                 return (
                   <a
                     key={item.page}
-                    href={getHashForRoute(item.page)}
+                    href={getPathForRoute(item.page)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateToPage(item.page);
@@ -489,7 +525,7 @@ export default function App() {
                 return (
                   <a
                     key={item.page}
-                    href={getHashForRoute(item.page)}
+                    href={getPathForRoute(item.page)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateToPage(item.page);
@@ -505,7 +541,7 @@ export default function App() {
                 );
               })}
               <a
-                href="#/contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToPage('contact');
@@ -538,7 +574,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-emerald-200/80">
               <a
-                href="#/"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToPage('home');
@@ -575,7 +611,7 @@ export default function App() {
                 ].map((link) => (
                   <a
                     key={link.page}
-                    href={getHashForRoute(link.page)}
+                    href={getPathForRoute(link.page)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateToPage(link.page);
@@ -639,7 +675,7 @@ export default function App() {
                   </a>
                 </div>
                 <a
-                  href="http://www.hermitsustainability.com"
+                  href="https://www.hermitsustainability.com"
                   target="_blank"
                   rel="noreferrer"
                   className="text-emerald-700 font-semibold hover:text-emerald-800 hover:underline"
