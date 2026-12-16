@@ -103,10 +103,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     Corporate Enquiries
                   </p>
                   <a
-                    href="mailto:info@hermitsustainability.co.zw"
+                    href="mailto:info@hermitsustainability.com"
                     className="text-sm font-bold text-slate-900 hover:text-emerald-700 mt-0.5 block break-all"
                   >
-                    info@hermitsustainability.co.zw
+                    info@hermitsustainability.com
                   </a>
                   <a
                     href="mailto:hermitinfopack@gmail.com"
@@ -196,7 +196,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <h3 className="font-bold text-slate-900 text-sm mb-1">Notice</h3>
                   <p className="text-xs text-rose-800 leading-relaxed mb-3">{formFeedback}</p>
                   <a
-                    href={`mailto:info@hermitsustainability.co.zw?cc=hermitinfopack@gmail.com&subject=${encodeURIComponent(
+                    href={`mailto:info@hermitsustainability.com?cc=hermitinfopack@gmail.com&subject=${encodeURIComponent(
                       `Advisory Request - ${contactName || 'Project Sponsor'}`
                     )}&body=${encodeURIComponent(
                       `Name: ${contactName}\nEmail: ${contactEmail}\nSector: ${contactSector}\nPackage: ${contactPackage}\n\nProject Scope:\n${inquiryScope}`

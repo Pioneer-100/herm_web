@@ -175,7 +175,7 @@ export default function App() {
     setFormFeedback('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/info@hermitsustainability.co.zw', {
+      const response = await fetch('https://formsubmit.co/ajax/info@hermitsustainability.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -197,7 +197,7 @@ export default function App() {
       if (response.ok && (result.success === 'true' || result.success === true || result.message)) {
         setFormStatus('success');
         setFormFeedback(
-          'Thank you. Your advisory request has been delivered to Hermit Advisory (info@hermitsustainability.co.zw). Our lead engineer will reach out within 24 business hours.'
+          'Thank you. Your advisory request has been delivered to Hermit Advisory (info@hermitsustainability.com). Our lead engineer will reach out within 24 business hours.'
         );
         setContactName('');
         setContactEmail('');
@@ -209,7 +209,7 @@ export default function App() {
       console.warn('Direct form delivery failed, providing mailto fallback:', err);
       setFormStatus('error');
       setFormFeedback(
-        'Could not deliver directly via web service. Click below to launch your email client or send directly to info@hermitsustainability.co.zw.'
+        'Could not deliver directly via web service. Click below to launch your email client or send directly to info@hermitsustainability.com.'
       );
     }
   };
