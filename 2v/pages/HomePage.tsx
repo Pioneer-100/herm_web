@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import heroPosterImg from '../load-hero.jpg';
 import floatingSolarHybridImg from '../floating-solar-hybrid.jpg';
-import { MetricCounter } from '../MetricCounter';
 import { newsItems } from '../newsData';
 import { PageId, SITE_THEME } from '../types';
 
@@ -186,61 +185,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               View 1,000+ MW Portfolio
             </button>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Executive Impact Metrics Strip */}
-      <section className="py-14 bg-[#f7f3eb]/90 backdrop-blur-md border-y border-amber-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                Representative Portfolio
-              </span>
-              <div className="mt-2 text-2xl sm:text-4xl font-black font-display text-slate-900">
-                <MetricCounter value="1,000+" /> <span className="text-emerald-700 text-xl sm:text-2xl">MW</span>
-              </div>
-              <p className="mt-1 text-xs text-slate-600 font-medium">
-                Utility solar, floating PV &amp; hydro advisory
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                National Water Frontier
-              </span>
-              <div className="mt-2 text-2xl sm:text-4xl font-black font-display text-slate-900">
-                <MetricCounter value="10,000+" />
-              </div>
-              <p className="mt-1 text-xs text-slate-600 font-medium">
-                Zimbabwean water bodies for floating PV
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                Delivery Discipline
-              </span>
-              <div className="mt-2 text-2xl sm:text-4xl font-black font-display text-slate-900">
-                <MetricCounter value="6" /> <span className="text-emerald-700 text-xl sm:text-2xl">Stages</span>
-              </div>
-              <p className="mt-1 text-xs text-slate-600 font-medium">
-                Brief to bankable Class 5 recommendation
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                Systems Architecture
-              </span>
-              <div className="mt-2 text-2xl sm:text-4xl font-black font-display text-slate-900">
-                <MetricCounter value="4" /> <span className="text-emerald-700 text-xl sm:text-2xl">Pillars</span>
-              </div>
-              <p className="mt-1 text-xs text-slate-600 font-medium">
-                Energy, Water, Food &amp; Waste to Energy
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
