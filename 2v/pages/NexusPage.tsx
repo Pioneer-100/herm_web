@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ArrowRight, Check, Droplets, Flame, Leaf, RefreshCw, Zap } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { NexusKey, quadNexus } from '../data/siteData';
@@ -10,8 +10,6 @@ interface NexusPageProps {
 }
 
 export const NexusPage: React.FC<NexusPageProps> = ({ onNavigate, onInquireSector }) => {
-  const [activeNexusTab, setActiveNexusTab] = useState<NexusKey>('energy');
-
   const pillarTabs: Array<{
     key: NexusKey;
     label: string;
@@ -49,38 +47,6 @@ export const NexusPage: React.FC<NexusPageProps> = ({ onNavigate, onInquireSecto
     },
   ];
 
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const elements = pillarTabs
-      .map((t) => document.getElementById(`nexus-${t.key}`))
-      .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          const key = visible[0].target.id.replace('nexus-', '') as NexusKey;
-          setActiveNexusTab(key);
-        }
-      },
-      { rootMargin: '-30% 0px -45% 0px', threshold: [0.15, 0.4] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const jumpToPillar = (key: NexusKey) => {
-    setActiveNexusTab(key);
-    const target = document.getElementById(`nexus-${key}`);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <main className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <PageHeader
@@ -92,7 +58,7 @@ export const NexusPage: React.FC<NexusPageProps> = ({ onNavigate, onInquireSecto
         rightSlot={
           <button
             type="button"
-            onClick={() => onInquireSector(quadNexus[activeNexusTab].title)}
+            onClick={() => onInquireSector('The Quad Nexus Framework')}
             className={`px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider ${SITE_THEME.primaryBtn} inline-flex items-center gap-2`}
           >
             <span>Scope a Nexus Study</span>
@@ -101,27 +67,8 @@ export const NexusPage: React.FC<NexusPageProps> = ({ onNavigate, onInquireSecto
         }
       />
 
-      {/* Quick-Jump Quad Nexus Pillar Pills */}
-      <div className={`grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded-2xl ${SITE_THEME.cardInner}`}>
-        {pillarTabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => jumpToPillar(tab.key)}
-            className={`flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-              activeNexusTab === tab.key
-                ? `${SITE_THEME.pillActive} shadow-sm font-extrabold`
-                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60'
-            }`}
-          >
-            {tab.icon}
-            <span>{tab.label}</span>
-          </button>
-        ))}
-      </div>
-
       {/* Four Standalone Quad Nexus Pillar Sections */}
-      <div className="mt-8 space-y-10">
+      <div className="space-y-10">
         {pillarTabs.map((tab) => {
           const pillar = quadNexus[tab.key];
           return (
