@@ -478,29 +478,45 @@ export default function App() {
         transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="sticky top-0 z-50 overflow-hidden border-b border-emerald-200 shadow-sm transition-colors bg-emerald-100"
       >
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          {/* Left Spacer to keep Logo centered */}
-          <div className="col-start-1 justify-self-start" aria-hidden="true" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+          {/* Left Column: Logo image left-aligned on mobile, balancing spacer on desktop */}
+          <div className="col-start-1 justify-self-start flex items-center">
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToHomeSection();
+              }}
+              className="lg:hidden flex items-center"
+              aria-label="Hermit Sustainability Advisory Home"
+            >
+              <img
+                src={logoImg}
+                alt="Hermit Sustainability Advisory"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover object-center shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/20"
+              />
+            </a>
+          </div>
 
-          {/* Centered Logo */}
+          {/* Center Column: Words centered on mobile; Icon + Words centered together on desktop */}
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
               navigateToHomeSection();
             }}
-            className="col-start-2 justify-self-center flex items-center space-x-3"
+            className="col-start-2 justify-self-center flex items-center lg:space-x-3"
           >
             <img
               src={logoImg}
               alt="Hermit Sustainability Advisory"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
+              className="hidden lg:block w-14 h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
             />
-            <div>
+            <div className="text-center lg:text-left">
               <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-slate-900">
                 HERMIT
               </span>
-              <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600">
+              <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-emerald-600 whitespace-nowrap">
                 Sustainability Advisory
               </span>
             </div>
@@ -514,7 +530,7 @@ export default function App() {
                 e.preventDefault();
                 navigateToHomeSection('contact');
               }}
-              className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap ${currentTheme.primaryBtn} rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
+              className={`hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap ${currentTheme.primaryBtn} rounded-xl transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40`}
             >
               <span>Initiate Study</span>
               <ArrowUpRight className="w-4 h-4" />
