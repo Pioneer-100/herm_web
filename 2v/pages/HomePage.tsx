@@ -223,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-                <span>Open Dedicated Page</span>
+                <span>Open Page</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </button>

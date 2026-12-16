@@ -594,7 +594,7 @@ export default function App() {
 
             <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-4">
               <p>
-                © {new Date().getFullYear()} Hermit Sustainability Advisory. Zimbabwean-Owned •
+                © {new Date().getFullYear()} Hermit Sustainability Advisory.  •
                 Africa-Facing.
               </p>
               <p className="text-slate-600">20 Aintree Road Highlands, Harare</p>

@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         badge="Executive Overview"
         breadcrumbLabel="About Hermit"
         title="Empowering Governments, Utilities, & Industries with Real Numbers, Not Assumptions"
-        description="Hermit Sustainability is a Zimbabwean-owned renewable energy and sustainability consultancy bridging the gap between clean technology innovation and practical, bankable project execution."
+        description="Hermit Sustainability is a  renewable energy and sustainability consultancy bridging the gap between clean technology innovation and practical, bankable project execution."
         onNavigate={onNavigate}
         rightSlot={
           <button
@@ -118,7 +118,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Engineering Rigor Built for African Capital Commitments
           </h2>
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
-            Hermit Sustainability is a Zimbabwean-owned renewable energy and sustainability consultancy.
+            Hermit Sustainability is a  renewable energy and sustainability consultancy.
             We bridge the gap between renewable energy innovation and practical, bankable project execution.
           </p>
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
@@ -187,7 +187,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                Zimbabwean-Owned • Africa-Facing
+                 • Africa-Facing
               </p>
               <p className="mt-1 text-sm font-bold text-slate-900">
                 20 Aintree Road Highlands, Harare
