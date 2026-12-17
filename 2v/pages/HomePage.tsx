@@ -101,7 +101,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <>
       {/* Full-Bleed Hero Section */}
-      <section className="relative min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-7.75rem)] flex items-center justify-center py-10 sm:py-14 overflow-hidden w-full">
+      <section className="relative min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] lg:min-h-[calc(100vh-8.75rem)] flex items-center justify-center py-10 sm:py-14 overflow-hidden w-full">
         <div
           className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none"
           aria-hidden="true"

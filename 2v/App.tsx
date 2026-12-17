@@ -418,8 +418,8 @@ export default function App() {
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="sticky top-0 z-50 overflow-hidden border-b border-emerald-200 shadow-sm transition-colors bg-emerald-100"
         >
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
-            {/* Left Column: Mobile logo */}
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+            {/* Left Column: Enlarged Hermit logo far left, equidistant with Contact Us */}
             <div className="col-start-1 justify-self-start flex items-center">
               <a
                 href="/"
@@ -427,36 +427,31 @@ export default function App() {
                   e.preventDefault();
                   navigateToPage('home');
                 }}
-                className="lg:hidden flex items-center"
+                className="flex items-center"
                 aria-label="Hermit Sustainability Advisory Home"
               >
                 <img
                   src={logoImg}
                   alt="Hermit Sustainability Advisory"
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover object-center shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/20"
+                  className="w-14 h-14 sm:w-16 sm:h-16 lg:w-[76px] lg:h-[76px] rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
                 />
               </a>
             </div>
 
-            {/* Center Column: Brand Identity */}
+            {/* Center Column: Brand Identity centered */}
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigateToPage('home');
               }}
-              className="col-start-2 justify-self-center relative flex items-center justify-center"
+              className="col-start-2 justify-self-center flex items-center justify-center"
             >
-              <img
-                src={logoImg}
-                alt="Hermit Sustainability Advisory"
-                className="hidden lg:block lg:absolute lg:right-full lg:mr-3.5 w-14 h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
-              />
               <div className="text-center">
-                <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-slate-900">
+                <span className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight font-display text-slate-900">
                   HERMIT
                 </span>
-                <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-emerald-600 whitespace-nowrap">
+                <span className="block text-[9px] sm:text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-emerald-600 whitespace-nowrap">
                   Sustainability Advisory
                 </span>
               </div>
