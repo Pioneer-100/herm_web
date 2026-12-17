@@ -451,7 +451,7 @@ export default function App() {
                 <span className="block text-2xl sm:text-3xl lg:text-[42px] leading-none font-black tracking-tight font-display text-slate-900">
                   HERMIT
                 </span>
-                <span className="block mt-1 text-[10px] sm:text-xs lg:text-sm font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] lg:tracking-[0.26em] text-emerald-600 whitespace-nowrap">
+                <span className="block mt-1 text-[11px] sm:text-sm lg:text-base font-bold uppercase tracking-[0.14em] sm:tracking-[0.2em] lg:tracking-[0.24em] text-emerald-600 whitespace-nowrap">
                   Sustainability Advisory
                 </span>
               </div>
