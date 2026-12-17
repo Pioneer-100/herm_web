@@ -445,14 +445,14 @@ export default function App() {
                 e.preventDefault();
                 navigateToPage('home');
               }}
-              className="col-start-2 justify-self-center flex items-center lg:space-x-3"
+              className="col-start-2 justify-self-center relative flex items-center justify-center"
             >
               <img
                 src={logoImg}
                 alt="Hermit Sustainability Advisory"
-                className="hidden lg:block w-14 h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
+                className="hidden lg:block lg:absolute lg:right-full lg:mr-3.5 w-14 h-14 rounded-2xl object-cover object-center shadow-xl shadow-emerald-600/25 ring-2 ring-emerald-500/20"
               />
-              <div className="text-center lg:text-left">
+              <div className="text-center">
                 <span className="text-xl sm:text-2xl font-black tracking-tight font-display text-slate-900">
                   HERMIT
                 </span>
